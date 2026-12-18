@@ -1499,3 +1499,18 @@ html.is-loading { overflow: hidden; }
   line-height: 1;
 }
 .exp-body h3 .now-badge .now-dot { width: 7px; height: 7px; }
+
+/* "Currently here" now sits beside the company logo */
+.logo-row { display: flex; align-items: center; gap: 16px; margin-top: 22px; flex-wrap: wrap; }
+.logo-row .exp-logo { margin-top: 0; }
+.badge-logo {
+  margin: 0;
+  padding: 6px 12px;
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.badge-logo .now-dot { width: 7px; height: 7px; }
