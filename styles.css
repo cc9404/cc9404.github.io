@@ -1415,7 +1415,11 @@ html.is-loading { overflow: hidden; }
   font-weight: 500; line-height: 1; margin: 0 0 22px; letter-spacing: -0.01em;
 }
 .resume-title em { color: var(--accent); }
-.resume-lede { color: var(--text-muted); margin: 0; font-size: 1.02rem; line-height: 1.65; }
+.resume-lede {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 1.14rem; line-height: 1.7; letter-spacing: 0.005em;
+  color: #3A3545; margin: 0; max-width: 460px;
+}
 .resume-hero .resume-actions { margin-top: 0; }
 
 .rs-sheet { margin: 0 auto; max-width: 780px; padding-bottom: 56px; cursor: zoom-in; }
