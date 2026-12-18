@@ -1500,8 +1500,8 @@ html.is-loading { overflow: hidden; }
 }
 .exp-body h3 .now-badge .now-dot { width: 7px; height: 7px; }
 
-/* "Currently here" now sits beside the company logo */
-.logo-row { display: flex; align-items: center; gap: 16px; margin-top: 22px; flex-wrap: wrap; }
+/* "Currently here" sits under the company logo, the same for every entry */
+.logo-row { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 22px; }
 .logo-row .exp-logo { margin-top: 0; }
 .badge-logo {
   margin: 0;
