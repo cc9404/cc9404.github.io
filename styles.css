@@ -1514,3 +1514,51 @@ html.is-loading { overflow: hidden; }
   line-height: 1;
 }
 .badge-logo .now-dot { width: 7px; height: 7px; }
+
+/* ---------- Category cards: quiet editorial version ---------- */
+#projects .stickers { gap: 24px; }
+#projects .sticker,
+#projects .sticker:hover,
+#projects .sticker.is-active,
+#projects .sticker.is-stamped {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E4DEEB !important;
+  border-radius: 2px !important;
+  padding: 28px 28px 26px !important;
+  transition: border-color .3s ease !important;
+  --rot: 0deg;
+}
+#projects .sticker:hover { border-color: #57068C !important; }
+#projects .sticker::before,
+#projects .sticker::after,
+#projects .sticker-open { display: none !important; content: none !important; }
+
+#projects .sticker-count {
+  font-family: 'Newsreader', Georgia, serif; font-style: italic;
+  font-size: .95rem; letter-spacing: 0; text-transform: none; color: #6B6478;
+}
+#projects .sticker h3 {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 500;
+  font-size: 1.55rem; line-height: 1.2; color: #1A1A1A; margin: 0;
+}
+#projects .sticker p {
+  font-family: 'Newsreader', Georgia, serif; font-size: 1.02rem;
+  line-height: 1.6; color: #3A3545; margin: 0;
+}
+#projects .sticker-list { border-top: 1px solid #E4DEEB; margin: 6px 0 4px; padding: 0; }
+#projects .sticker-list li { border-bottom: 1px solid #EEE8F5; }
+#projects .sticker-list a { font-family: 'Newsreader', Georgia, serif; font-size: 1rem; }
+#projects .sticker-list a::after { display: none; }
+#projects .sticker-list a:hover { padding-left: 6px; }
+#projects .sticker-note {
+  font-family: 'Newsreader', Georgia, serif; font-size: 1rem; font-style: normal;
+  color: #57068C; text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-thickness: 1px; margin-top: auto; padding-top: 16px;
+  translate: none;
+}
+#projects .sticker-note:hover { color: #1A1A1A; }

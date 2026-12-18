@@ -131,38 +131,6 @@
   window.addEventListener('pageshow', function (e) { if (e.persisted) toTop(); });
 })();
 
-// Category cards: tilt toward the cursor, glare follows it, and the card lifts.
-(function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (reduce || !finePointer) return;
-
-  document.querySelectorAll('.sticker').forEach(function (card) {
-    card.addEventListener('pointerenter', function () {
-      card.classList.add('is-active');
-    });
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width;
-      var py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', ((0.5 - py) * 10).toFixed(2) + 'deg');
-      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-    });
-    card.addEventListener('pointerleave', function () {
-      card.classList.remove('is-active');
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    });
-    card.addEventListener('click', function () {
-      card.classList.remove('is-stamped');
-      void card.offsetWidth;
-      card.classList.add('is-stamped');
-    });
-  });
-})();
-
 
 // Nav links: jump directly to the section, highlight the clicked link at once,
 // and keep the scroll-spy from flickering through the sections on the way.
