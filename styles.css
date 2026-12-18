@@ -1377,8 +1377,12 @@ html.is-loading { overflow: hidden; }
   font-family: 'Archivo', system-ui, sans-serif;
   font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
   text-decoration: none; border: 1px solid var(--text);
-  transition: background .3s, color .3s, border-color .3s;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, background .3s, color .3s, border-color .3s;
 }
+.btn-solid:hover,
+.btn-ghost:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+.btn-solid:active,
+.btn-ghost:active { transform: translate(0, 0); box-shadow: none; }
 .btn-solid { background: var(--text); color: #FFFFFF; }
 .btn-solid:hover { background: var(--accent); border-color: var(--accent); }
 .btn-ghost { background: transparent; color: var(--text); }
@@ -1414,11 +1418,18 @@ html.is-loading { overflow: hidden; }
 .resume-lede { color: var(--text-muted); margin: 0; font-size: 1.02rem; line-height: 1.65; }
 .resume-hero .resume-actions { margin-top: 0; }
 
-.rs-sheet { margin: 0 auto; max-width: 560px; padding-bottom: 56px; }
+.rs-sheet { margin: 0 auto; max-width: 780px; padding-bottom: 56px; cursor: zoom-in; }
 .rs-paper {
   position: relative; background: #FFFFFF; border: 1px solid var(--text);
   padding: 14px;
   box-shadow: 14px 14px 0 -1px var(--surface), 14px 14px 0 0 var(--text);
+  transform-origin: 50% 0;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s cubic-bezier(.2,.7,.2,1);
+}
+.rs-sheet:hover .rs-paper,
+.rs-sheet:focus-within .rs-paper {
+  transform: translateY(-6px) scale(1.025);
+  box-shadow: 22px 22px 0 -1px var(--surface), 22px 22px 0 0 var(--text);
 }
 .rs-paper img { display: block; width: 100%; height: auto; }
 .rs-caption {
@@ -1426,8 +1437,9 @@ html.is-loading { overflow: hidden; }
   font-family: 'Archivo', system-ui, sans-serif; font-size: 0.66rem;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
 }
-.resume-back { text-align: center; font-size: 0.92rem; padding-bottom: 72px; margin: 0; }
-.resume-back a { color: var(--accent); }
+.resume-back { display: flex; justify-content: center; padding-bottom: 88px; margin: 0; }
+.back-btn .arr-l { display: inline-block; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.back-btn:hover .arr-l { transform: translateX(-4px); }
 
 /* Dark contact band, as on the reference page */
 .rs-cta { background: #1F1B24; color: #F4F1F8; padding: 88px 0 40px; }
@@ -1455,7 +1467,12 @@ html.is-loading { overflow: hidden; }
   font-family: 'Archivo', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.14em;
   text-transform: uppercase; color: #8F8799; margin: 0; border-top: 1px solid #332D3D; padding-top: 22px;
 }
+@media (prefers-reduced-motion: reduce) {
+  .btn-solid, .btn-ghost, .rs-paper, .back-btn .arr-l { transition: none; }
+  .btn-solid:hover, .btn-ghost:hover, .rs-sheet:hover .rs-paper { transform: none; }
+}
 @media (max-width: 640px) {
+  .rs-sheet:hover .rs-paper { transform: translateY(-3px) scale(1.01); }
   .rs-meta { font-size: 0.6rem; }
   .rs-meta-mid { display: none; }
   .rs-paper { box-shadow: 8px 8px 0 -1px var(--surface), 8px 8px 0 0 var(--text); }
