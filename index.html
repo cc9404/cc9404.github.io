@@ -107,6 +107,15 @@
   </style>
 
   <style id="ow-css">
+
+    /* Hero tags that jump to a section: lift on hover, click to scroll there */
+    .pill-link { cursor: pointer; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s, color .3s; }
+    .pill-link a { color: inherit; text-decoration: none; }
+    .pill-link:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--accent); border-color: var(--accent); color: var(--accent); }
+    .pill-link:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .pill-link:active { transform: translate(0, 0); box-shadow: none; }
+    section[id] { scroll-margin-top: 80px; }
+    @media (prefers-reduced-motion: reduce) { .pill-link { transition: none; } .pill-link:hover { transform: none; } }
     .hp-caption { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .hp-caption .hp-avail { flex-basis: 100%; margin-top: 4px; }
     .ow-pill { display: inline-flex; align-items: center; gap: 9px; font-family: 'Archivo', system-ui, sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; background: #EADCF5; border: 1px solid #D9C4F0; padding: 7px 13px 7px 11px; border-radius: 999px; line-height: 1; }
@@ -244,13 +253,13 @@
               <li class="pill solid">NYU '27</li>
               <li class="pill">Marketing Analytics</li>
               <li class="pill">Data Analytics &amp; Marketing Science</li>
-              <li class="pill">SQL</li>
-              <li class="pill">GA4</li>
+              <li class="pill pill-link"><a href="#toolkit">SQL</a></li>
+              <li class="pill pill-link"><a href="#toolkit">GA4</a></li>
               <li class="pill">STEM</li>
-              <li class="pill">Digital Marketing</li>
-              <li class="pill">SEO/GEO</li>
-              <li class="pill">Campaign measurement</li>
-              <li class="pill">Paid Ads</li>
+              <li class="pill pill-link"><a href="#experience">Digital Marketing</a></li>
+              <li class="pill pill-link"><a href="#experience">SEO/GEO</a></li>
+              <li class="pill pill-link"><a href="#projects">Campaign measurement</a></li>
+              <li class="pill pill-link"><a href="#projects">Paid Ads</a></li>
             </ul>
           </div>
 
