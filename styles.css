@@ -1481,3 +1481,6 @@ html.is-loading { overflow: hidden; }
   .rs-meta-mid { display: none; }
   .rs-paper { box-shadow: 8px 8px 0 -1px var(--surface), 8px 8px 0 0 var(--text); }
 }
+
+/* Logos for WG and Holly: same visual size as the other experience logos */
+.exp-logo img.logo-tight { max-width: 120px; max-height: 56px; }

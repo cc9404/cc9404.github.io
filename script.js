@@ -29,6 +29,14 @@
   var loader = document.getElementById('siteLoader');
   if (!loader) return;
 
+  // Coming back from the résumé page, or landing on a section by its link:
+  // skip the loading animation entirely.
+  var fromResume = /resume\.html$/.test(document.referrer || '');
+  if (location.hash || fromResume) {
+    loader.style.display = 'none';
+    return;
+  }
+
   document.documentElement.classList.add('is-loading');
 
   var MIN_SHOW_MS = 1200; // ring (1s) + check (0.2s)
@@ -102,7 +110,18 @@
 
 // Always open the page at the top, including when returning to it.
 (function () {
+  // Land on the section named in the link (for example index.html#experience).
+  // Without a hash, start at the top.
   function toTop() {
+    var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
+    var target = id ? document.getElementById(id) : null;
+    if (target) {
+      var header = document.querySelector('.topbar');
+      var headerH = header ? header.offsetHeight : 0;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 12;
+      window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'instant' });
+      return;
+    }
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
