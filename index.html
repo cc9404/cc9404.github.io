@@ -108,14 +108,10 @@
 
   <style id="ow-css">
 
-    /* Hero tags that jump to a section: lift on hover, click to scroll there */
-    .pill-link { cursor: pointer; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s, color .3s; }
-    .pill-link a { color: inherit; text-decoration: none; }
-    .pill-link:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--accent); border-color: var(--accent); color: var(--accent); }
-    .pill-link:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .pill-link:active { transform: translate(0, 0); box-shadow: none; }
-    section[id] { scroll-margin-top: 80px; }
-    @media (prefers-reduced-motion: reduce) { .pill-link { transition: none; } .pill-link:hover { transform: none; } }
+    /* Hero tags: a clear hover, fill + lift + offset shadow */
+    .hero-tags .pill-link { cursor: default; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, background .3s, color .3s, border-color .3s; }
+    .hero-tags .pill-link:hover { background: var(--accent); color: #FFFFFF; border-color: var(--accent); transform: translate(-2px, -3px); box-shadow: 4px 5px 0 #1A1A1A; }
+    @media (prefers-reduced-motion: reduce) { .hero-tags .pill-link { transition: none; } .hero-tags .pill-link:hover { transform: none; box-shadow: none; } }
     .hp-caption { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .hp-caption .hp-avail { flex-basis: 100%; margin-top: 4px; }
     .ow-pill { display: inline-flex; align-items: center; gap: 9px; font-family: 'Archivo', system-ui, sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; background: #EADCF5; border: 1px solid #D9C4F0; padding: 7px 13px 7px 11px; border-radius: 999px; line-height: 1; }
@@ -250,16 +246,16 @@
               most about what the data says about the customer.
             </p>
             <ul class="hero-tags rise r3" aria-label="Focus areas">
-              <li class="pill solid">NYU '27</li>
-              <li class="pill">Marketing Analytics</li>
-              <li class="pill">Data Analytics &amp; Marketing Science</li>
-              <li class="pill pill-link"><a href="#toolkit">SQL</a></li>
-              <li class="pill pill-link"><a href="#toolkit">GA4</a></li>
-              <li class="pill">STEM</li>
-              <li class="pill pill-link"><a href="#experience">Digital Marketing</a></li>
-              <li class="pill pill-link"><a href="#experience">SEO/GEO</a></li>
-              <li class="pill pill-link"><a href="#projects">Campaign measurement</a></li>
-              <li class="pill pill-link"><a href="#projects">Paid Ads</a></li>
+              <li class="pill solid pill-link">NYU '27</li>
+              <li class="pill pill-link">Marketing Analytics</li>
+              <li class="pill pill-link">Data Analytics &amp; Marketing Science</li>
+              <li class="pill pill-link">SQL</li>
+              <li class="pill pill-link">GA4</li>
+              <li class="pill pill-link">STEM</li>
+              <li class="pill pill-link">Digital Marketing</li>
+              <li class="pill pill-link">SEO/GEO</li>
+              <li class="pill pill-link">Campaign measurement</li>
+              <li class="pill pill-link">Paid Ads</li>
             </ul>
           </div>
 
