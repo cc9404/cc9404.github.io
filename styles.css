@@ -1,917 +1,1611 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ethan Chou, M.S. Integrated Marketing (Marketing Analytics) student at NYU. Strategy, campaign, and analytics projects." />
-  <title>Ethan Chou · Marketing Analytics</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:ital,wght@0,500;1,500&family=Caveat:wght@500&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
+:root {
+  --bg: #F7F5FA;
+  --surface: #FFFFFF;
+  --text: #171717;
+  --text-muted: #5A5566;
+  --primary: #1A1A1A;
+  --accent: #57068C;
+  --border: #E4DDEC;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 
-  <style id="deck-css">
-    .deck { position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 16 / 11; perspective: 1200px; }
-    .deck-main { position: absolute; inset: 0; overflow: hidden; border: 1px solid #1A1A1A; border-radius: 10px; background: #0E0B18; box-shadow: 0 34px 60px -34px rgba(87,6,140,.55); transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .7s; }
-    .deck:hover .deck-main { transform: rotateX(4deg) rotateY(-7deg) translateY(-6px); }
-    .deck .slide { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity .9s, transform 1.4s; }
-    .deck .slide.is-active { opacity: 1; transform: scale(1); }
-    .deck-thumb { position: absolute; width: 44%; right: -7%; bottom: -9%; aspect-ratio: 16 / 10; border: 1px solid #1A1A1A; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px -20px rgba(0,0,0,.45); transform: rotate(-5deg); transition: transform .7s cubic-bezier(.2,.7,.2,1); z-index: 3; }
-    .deck:hover .deck-thumb { transform: rotate(0) translate(14px,-14px); }
-    .deck-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .deck-badge { position: absolute; top: -16px; right: -8px; z-index: 4; background: #57068C; color: #fff; font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 9px 15px; border-radius: 999px; transform: rotate(3deg); }
-    .deck-dots { position: absolute; left: 16px; bottom: 14px; display: flex; gap: 7px; z-index: 5; }
-    .deck-dots .dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(26,26,26,.45); }
-    .deck-dots .dot.is-on { background: #57068C; box-shadow: 0 0 0 1px #fff; }
-    @media (max-width: 860px) { .deck { max-width: 100%; } }
-  </style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+ul { list-style: none; }
 
-  <style id="kit-edu-css">
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
-    .kit { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
-    .kit-tabs { display: grid; gap: 6px; }
-    .kit-tab { position: relative; display: flex; align-items: baseline; gap: 16px; text-align: left; background: none; border: 0; border-bottom: 1px solid #E4DDEC; padding: 18px 6px 18px 0; cursor: pointer; font: inherit; color: #8A8394; transition: color .4s, padding .5s cubic-bezier(.2,.7,.2,1); }
-    .kit-tab::before { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: #57068C; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-    .kit-tab:hover { color: #1A1A1A; }
-    .kit-tab.is-on { color: #1A1A1A; padding-left: 14px; }
-    .kit-tab.is-on::before { transform: scaleX(1); }
-    .kit-no { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1rem; color: #57068C; }
-    .kit-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 1.45rem; letter-spacing: -.01em; }
-    .kit-stage { position: relative; min-height: 240px; }
-    .kit-panel { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .6s, transform .7s cubic-bezier(.2,.7,.2,1); }
-    .kit-panel.is-on { opacity: 1; transform: none; pointer-events: auto; }
-    .kit-chips { display: flex; flex-wrap: wrap; gap: 12px; }
-    .kit-chip { font-family: 'Newsreader', Georgia, serif; font-size: 1.14rem; padding: 12px 20px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D9C4F0; color: #1A1A1A; opacity: 0; transform: translateY(10px) scale(.96); }
-    .kit-panel.is-on .kit-chip { animation: kit-in .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
-    .kit-chip:hover { background: #57068C; color: #fff; border-color: #57068C; transform: translateY(-3px) scale(1.03); transition: transform .35s, background .35s, color .35s; }
-    @keyframes kit-in { to { opacity: 1; transform: none; } }
-    @media (max-width: 860px) { .kit { grid-template-columns: 1fr; gap: 28px; } .kit-stage { min-height: 300px; } }
-    @media (prefers-reduced-motion: reduce) { .kit-panel, .kit-chip, .kit-tab::before { transition: none; animation: none; opacity: 1; transform: none; } }
-  </style>
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-  <style id="edu-flip-css">
-    .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .edu-card { background: none; border: 0; padding: 0; box-shadow: none; position: relative; height: 380px; perspective: 1400px; cursor: pointer; border-radius: 16px; outline: none; }
-    .edu-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-    .edu-card.is-flipped .edu-inner { transform: rotateY(180deg); }
-    .edu-card:hover .edu-inner { transform: rotateY(4deg) translateY(-4px); }
-    .edu-card.is-flipped:hover .edu-inner { transform: rotateY(180deg) translateY(-4px); }
-    .edu-card:focus-visible { box-shadow: 0 0 0 3px #B58FD6; }
-    .edu-face { position: absolute; inset: 0; border-radius: 16px; padding: 30px 28px 26px; display: flex; flex-direction: column; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid #D9C4F0; box-shadow: 0 18px 36px -26px rgba(87,6,140,.45); }
-    .edu-front { background: #FFFFFF; }
-    .edu-back { background: linear-gradient(160deg, #57068C 0%, #7A3BC4 100%); color: #FFFFFF; transform: rotateY(180deg); border-color: #57068C; }
-    .edu-logo { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: #FFFFFF; border: 1px solid #E4DDEC; display: grid; place-items: center; margin-bottom: 20px; }
-    .edu-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; display: block; }
-    .edu-date { font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #57068C; }
-    .edu-front h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 1.45rem; line-height: 1.2; margin: 10px 0 12px; color: #1A1A1A; }
-    .edu-degree { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #3A3545; line-height: 1.6; }
-    .edu-hint { margin-top: auto; font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; border-bottom: 1px solid #B58FD6; align-self: flex-start; padding-bottom: 3px; }
-    .edu-back-label { font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #E9DDF7; }
-    .edu-desc { font-family: 'Newsreader', Georgia, serif; font-size: 1.04rem; line-height: 1.65; margin-top: 14px; color: #FFFFFF; }
-    .edu-back .edu-hint { color: #FFFFFF; border-bottom-color: rgba(255,255,255,.6); }
-    @media (max-width: 900px) { .edu-grid { grid-template-columns: 1fr; } .edu-card { height: 400px; } }
-    @media (prefers-reduced-motion: reduce) { .edu-inner { transition: none; } }
-  </style>
+/* Masthead */
+.topbar {
+  position: sticky;
+  top: 0;
+  background: rgba(247, 245, 250, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  z-index: 50;
+}
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+}
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+.brand em { font-style: normal; color: var(--accent); }
+.nav-links a {
+  position: relative;
+  margin-left: 24px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 4px 0;
+  transition: color 0.2s var(--ease);
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--text); }
+.nav-links a.active::after { transform: scaleX(1); }
 
-  <style id="tk-ft-css">
-    .tk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
-    .tk-card { background: #FFFFFF; border: 1px solid #E4DDEC; border-radius: 14px; padding: 26px 26px 24px; }
-    .tk-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 1.35rem; color: #1A1A1A; margin-bottom: 16px; }
-    .tk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tk-chip { font-family: 'Newsreader', Georgia, serif; font-size: 1rem; padding: 7px 14px; border-radius: 999px; background: #F5EFFB; color: #3A1B66; border: 1px solid #E4D6F5; line-height: 1.3; }
-    .tk-certs { margin-top: 36px; background: #FFFFFF; border: 1px solid #E4DDEC; border-radius: 14px; padding: 26px 26px 10px; }
-    .tk-cert-list { list-style: none; padding: 0; margin: 0; }
-    .tk-cert { display: grid; grid-template-columns: 1fr 1fr 70px; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid #EEE8F5; }
-    .tk-cert:first-child { border-top: 0; }
-    .tk-cert-name { font-family: 'Newsreader', Georgia, serif; font-size: 1.04rem; color: #1A1A1A; }
-    .tk-cert-meta { font-size: .8rem; color: #5A5566; letter-spacing: .02em; }
-    .tk-cert-link { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; text-decoration: none; border-bottom: 1px solid #B58FD6; justify-self: end; }
-    .tk-cert-link:hover { color: #1A1A1A; border-color: #1A1A1A; }
-    @media (max-width: 900px) { .tk-grid { grid-template-columns: 1fr; } .tk-cert { grid-template-columns: 1fr; gap: 4px; } .tk-cert-link { justify-self: start; } }
+/* Hero, matching the reference layout */
+.hero {
+  background: #F7F5FA;
+  color: #1A1A1A;
+  padding: 40px 0 0;
+  overflow: hidden;
+}
+.hero .wrap { padding-top: 0; }
 
-    .footer-inner .ft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-    .ft-eyebrow { font-size: .66rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #B58FD6; margin-bottom: 14px; }
-    .footer-inner h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 700; line-height: 1; margin-bottom: 18px; color: #FFFFFF; }
-    .ft-lede { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; line-height: 1.5; color: #CFC7DD; max-width: 30ch; }
-    .ft-links { list-style: none; padding: 0; margin: 0; border-top: 1px solid #3A3545; }
-    .ft-links li { border-bottom: 1px solid #3A3545; }
-    .ft-links a { display: grid; grid-template-columns: 90px 1fr 24px; align-items: center; gap: 16px; padding: 18px 4px; color: #FFFFFF; text-decoration: none; transition: padding .4s cubic-bezier(.2,.7,.2,1), color .3s; }
-    .ft-links a:hover { padding-left: 14px; color: #D9C4F0; }
-    .ft-label { font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8A8394; }
-    .ft-value { font-family: 'Newsreader', Georgia, serif; font-size: 1.12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ft-arrow { justify-self: end; color: #B58FD6; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
-    .ft-links a:hover .ft-arrow { transform: translateX(4px); }
-    .footer .copy { margin-top: 56px; font-size: .78rem; color: #8A8394; }
-    @media (max-width: 860px) { .footer-inner .ft-grid { grid-template-columns: 1fr; gap: 36px; } .ft-links a { grid-template-columns: 80px 1fr 20px; } }
-  </style>
+.issue-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #5A5566;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1A1A1A;
+}
+.issue-mid { color: #57068C; font-weight: 600; }
 
-  <style id="ow-css">
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 64px;
+  align-items: center;
+  padding: 72px 0 96px;
+}
 
-    /* Hero tags: a clear hover, fill + lift + offset shadow */
-    .hero-tags .pill-link { cursor: default; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, background .3s, color .3s, border-color .3s; }
-    .hero-tags .pill-link:hover { background: var(--accent); color: #FFFFFF; border-color: var(--accent); transform: translate(-2px, -3px); box-shadow: 4px 5px 0 #1A1A1A; }
-    @media (prefers-reduced-motion: reduce) { .hero-tags .pill-link { transition: none; } .hero-tags .pill-link:hover { transform: none; box-shadow: none; } }
-    .hp-caption { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .hp-caption .hp-avail { flex-basis: 100%; margin-top: 4px; }
-    .ow-pill { display: inline-flex; align-items: center; gap: 9px; font-family: 'Archivo', system-ui, sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; background: #EADCF5; border: 1px solid #D9C4F0; padding: 7px 13px 7px 11px; border-radius: 999px; line-height: 1; }
-    .ow-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #16A34A; flex: 0 0 auto; }
-    .ow-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #16A34A; opacity: 0; animation: ow-pulse 2s ease-out infinite; }
-    @keyframes ow-pulse { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .ow-dot::after { animation: none; opacity: 0; } }
-  </style>
+.hero-title {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(3.2rem, 7vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin-bottom: 36px;
+}
+.hero-title .line { display: block; }
+.hero-title .name { font-style: italic; color: #57068C; }
 
-  <style id="explore-list-css">
-    .stickers { align-items: stretch; }
-    .sticker { display: flex; flex-direction: column; gap: 10px; }
-    .sticker-list { list-style: none; padding: 4px 0 0; margin: 4px 0 6px; border-top: 1px dashed #D9C4F0; }
-    .sticker-list li { border-bottom: 1px dashed #EEE8F5; }
-    .sticker-list a { display: block; padding: 9px 0; font-family: 'Newsreader', Georgia, serif; font-size: 1.02rem; color: #1A1A1A; text-decoration: none; position: relative; transition: padding .35s cubic-bezier(.2,.7,.2,1), color .3s; }
-    .sticker-list a::after { content: "→"; position: absolute; right: 0; top: 50%; transform: translate(-6px, -50%); opacity: 0; color: #57068C; transition: transform .35s, opacity .35s; }
-    .sticker-list a:hover { padding-left: 10px; color: #57068C; }
-    .sticker-list a:hover::after { opacity: 1; transform: translate(0, -50%); }
-    .sticker-note { margin-top: auto; padding-top: 8px; text-decoration: none; }
-    .sticker-note:hover { text-decoration: underline; }
-    .feature:target { animation: target-flash 1.8s ease-out 1; }
-    @keyframes target-flash {
-      0% { box-shadow: 0 0 0 0 rgba(87,6,140,.45); }
-      100% { box-shadow: 0 0 0 22px rgba(87,6,140,0); }
-    }
-    @media (prefers-reduced-motion: reduce) { .feature:target { animation: none; } }
-  </style>
+.hero-copy {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #3A3545;
+  max-width: 440px;
+  margin-bottom: 32px;
+}
 
-  <style id="certs-css">
-    .cert-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
-    .cert-filter { font-family: 'Inter', Arial, sans-serif; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #57068C; background: #F4EEFA; border: 1px solid #D9C4F0; border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .25s, color .25s; }
-    .cert-filter span { opacity: .7; margin-left: 4px; }
-    .cert-filter:hover { background: #EADCF5; }
-    .cert-filter.is-on { background: #57068C; color: #FFFFFF; border-color: #57068C; }
-    .cert-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-    .cert-card { background: #FFFFFF; border: 1px solid #E4DDEC; border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color .25s, box-shadow .25s, transform .25s; outline: none; }
-    .cert-card:hover, .cert-card:focus-visible { border-color: #B58FD6; box-shadow: 0 6px 18px rgba(87,6,140,.08); transform: translateY(-2px); }
-    .cert-card[hidden] { display: none; }
-    .cert-top { display: grid; grid-template-columns: 44px 1fr 16px; gap: 12px; align-items: center; }
-    .cert-logo { width: 44px; height: 44px; border-radius: 10px; background: #F7F5FA; border: 1px solid #E4DDEC; display: grid; place-items: center; overflow: hidden; font-family: 'Inter', Arial, sans-serif; font-size: .7rem; font-weight: 700; color: #57068C; }
-    .cert-logo img { width: 80%; height: 80%; object-fit: contain; }
-    .cert-logo.is-mono { background: #57068C; color: #FFFFFF; border-color: #57068C; }
-    .cert-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .cert-name { font-family: 'Newsreader', Georgia, serif; font-size: 1rem; color: #1A1A1A; line-height: 1.3; }
-    .cert-meta { font-family: 'Inter', Arial, sans-serif; font-size: .74rem; color: #5A5566; }
-    .cert-caret { color: #57068C; font-size: 1.1rem; transition: transform .25s; text-align: center; }
-    .cert-card.is-open .cert-caret { transform: rotate(45deg); }
-    .cert-detail { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #E4DDEC; }
-    .cert-card.is-open .cert-detail { display: block; }
-    .cert-open { font-family: 'Inter', Arial, sans-serif; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #57068C; text-decoration: none; border-bottom: 1px solid #B58FD6; padding-bottom: 2px; }
-    .cert-open.is-off { color: #5A5566; border-bottom: 0; font-weight: 400; text-transform: none; letter-spacing: 0; }
-    .cert-hint { font-family: 'Inter', Arial, sans-serif; font-size: .74rem; color: #5A5566; margin-top: 12px; }
-    @media (prefers-reduced-motion: reduce) { .cert-card, .cert-caret, .cert-filter { transition: none; } }
-  </style>
-  <script id="certs-js">
-    document.addEventListener("DOMContentLoaded", function () {
-      var filters = document.querySelectorAll('.cert-filter');
-      var cards = document.querySelectorAll('.cert-card');
-      filters.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var f = btn.getAttribute('data-filter');
-          filters.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
-          cards.forEach(function (c) {
-            var show = f === 'all' || c.getAttribute('data-cat') === f;
-            c.hidden = !show;
-          });
-        });
-      });
-      function toggle(card) {
-        var open = !card.classList.contains('is-open');
-        card.classList.toggle('is-open', open);
-        card.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      cards.forEach(function (card) {
-        card.addEventListener('click', function (e) {
-          if (e.target.closest('a')) return;
-          toggle(card);
-        });
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(card); }
-        });
-      });
-    });
-  </script>
-</head>
-<body>
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid #1A1A1A;
+  background: transparent;
+  color: #1A1A1A;
+}
+.pill.solid { background: #1A1A1A; color: #F7F5FA; }
 
-  <div class="site-loader" id="siteLoader" role="status" aria-label="Loading">
-    <div class="site-loader__box">
-      <svg xmlns="http://www.w3.org/2000/svg" width="124" height="124" viewBox="0 0 124 124" aria-hidden="true">
-        <circle class="site-loader__track" cx="62" cy="62" r="59" fill="none" stroke-width="6"></circle>
-        <circle class="site-loader__ring" cx="62" cy="62" r="59" fill="none" stroke-width="6" stroke-linecap="round"></circle>
-        <polyline class="site-loader__check" points="73.56 48.63 57.88 72.69 49.38 62" fill="none" stroke-width="6" stroke-linecap="round"></polyline>
-      </svg>
-    </div>
-  </div>
+.hero-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+.arch-wrap {
+  position: relative;
+  width: 360px;
+  height: 470px;
+}
+.arch-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 1px solid #1A1A1A;
+  border-radius: 180px 180px 0 0;
+}
+.arch {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #1A1A1A;
+  border-radius: 180px 180px 0 0;
+  overflow: hidden;
+  background: #E4DDEC;
+}
+.arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">ETHAN <em>CHOU</em></a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#toolkit">Toolkit</a>
-        <a href="#certs">Certifications</a>
-        <a href="resume.html">Resume</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+.hero-photo figcaption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  color: #4A4555;
+  margin-top: 28px;
+  align-self: flex-start;
+  padding-left: 24px;
+}
 
-  <main id="top">
+/* Entrance sequence */
+.rise {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: rise 0.8s var(--ease) forwards;
+}
+.r1 { animation-delay: 0.05s; }
+.r2 { animation-delay: 0.15s; }
+.r3 { animation-delay: 0.25s; }
+.r4 { animation-delay: 0.35s; }
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}
 
-    <section class="hero">
-      <div class="wrap">
-        <div class="issue-line rise r1">
-          <span>VOL. 01 · THE PORTFOLIO ISSUE</span>
-          <span class="issue-mid">MARKETING · ANALYTICS · STRATEGY</span>
-          <span>NYU · CLASS OF 2027</span>
-        </div>
+/* Sections */
+.section { padding: 88px 0; border-top: 1px solid var(--border); }
+.alt-bg { background: var(--surface); }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 48px;
+}
+.section-head h2 { font-family: var(--font-serif); font-size: 2rem; font-weight: 600; }
+.section-head .tail { font-size: 0.85rem; color: var(--text-muted); }
 
-        <div class="hero-grid">
-          <div class="hero-text">
-            <h1 class="hero-title rise r2">
-              <span class="line">Hi, I'm</span>
-              <span class="line name">Ethan</span>
-            </h1>
-            <p class="hero-copy rise r3">
-              Integrated Marketing student focused on Marketing Analytics and Data Analytics &amp;
-              Marketing Science at NYU. I use SQL and GA4 to study customer behavior, and I care
-              most about what the data says about the customer.
-            </p>
-            <ul class="hero-tags rise r3" aria-label="Focus areas">
-              <li class="pill solid pill-link">NYU '27</li>
-              <li class="pill pill-link">Marketing Analytics</li>
-              <li class="pill pill-link">Data Analytics &amp; Marketing Science</li>
-              <li class="pill pill-link">SQL</li>
-              <li class="pill pill-link">GA4</li>
-              <li class="pill pill-link">STEM</li>
-              <li class="pill pill-link">Digital Marketing</li>
-              <li class="pill pill-link">SEO/GEO</li>
-              <li class="pill pill-link">Campaign measurement</li>
-              <li class="pill pill-link">Paid Ads</li>
-            </ul>
-          </div>
+/* Projects */
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 20px;
+}
+.project-top {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.p-no {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.p-kind { font-size: 0.8rem; color: var(--text-muted); }
+.project h3 { font-size: 1.35rem; font-weight: 600; margin: 10px 0 12px; }
+.p-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 18px; max-width: 64ch; }
+.p-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+.tag {
+  font-size: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
 
-          <figure class="hero-photo rise r2">
-            <div class="arch-wrap">
-              <div class="arch">
-                <img src="assets/photo.jpg?v=2" alt="Portrait of Ethan Chou" style="object-position:50% 30%;transform:scale(1.32);transform-origin:50% 38%;" />
-              </div>
-            </div>
-            <figcaption class="hp-caption"><span class="ow-pill"><span class="ow-dot" aria-hidden="true"></span>Open to full-time roles</span><span class="hp-note hp-avail">Available June 2027</span></figcaption>
-          </figure>
-        </div>
-      </div>
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.toggle,
+.p-link {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--primary);
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid var(--primary);
+  padding: 0 0 2px;
+  cursor: pointer;
+}
+.toggle[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
 
-    </section>
+/* Expanding panel: animates grid rows so the height is not hard-coded */
+.project-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.project-body[hidden] { display: grid; visibility: hidden; }
+.project.open .project-body { grid-template-rows: 1fr; }
+.project.open .project-body[hidden] { visibility: visible; }
+.project-body > div { overflow: hidden; }
+.project-body p { font-size: 0.95rem; max-width: 64ch; }
+.project-body > div > p:first-child { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.p-result {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
 
-    <!-- Project category entry: stickers that jump to each group -->
-    <section id="projects" class="section">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 style="font-size:clamp(2.2rem,4vw,3rem);"><span class="sec-no">No. 01</span> Explore by category</h2>
-          
-        </header>
+/* Toolkit */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.skill-card {
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.skill-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+.skill-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
 
-        <div class="stickers">
-          <div class="sticker">
-            <span class="sticker-count">5 projects</span>
-            <h3>Marketing analytics <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> SQL</h3>
-            <p class="sticker-desc">Retention, funnels, and customer segmentation.</p>
-            <ul class="sticker-list">
-              <li><a href="#proj-card">Card portfolio management</a></li>
-              <li><a href="#proj-telco">Telco churn &amp; retention</a></li>
-              <li><a href="#proj-ecommerce">E-commerce funnel analytics</a></li>
-              <li><a href="#proj-rfm">RFM customer segmentation</a></li>
-              <li><a href="#proj-basket">Market basket analysis</a></li>
-            </ul>
-            <a class="sticker-note" href="#cat-analytics">View projects</a>
-          </div>
-          <div class="sticker">
-            <span class="sticker-count">2 projects</span>
-            <h3>Brand <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> growth strategy</h3>
-            <p class="sticker-desc">Board-level plans and competitive strategy.</p>
-            <ul class="sticker-list">
-              <li><a href="#proj-lvmh">LVMH strategic plan</a></li>
-              <li><a href="#proj-rxbar">RX Bar growth strategy</a></li>
-            </ul>
-            <a class="sticker-note" href="#cat-strategy">View strategy</a>
-          </div>
-          <div class="sticker">
-            <span class="sticker-count">3 projects</span>
-            <h3>Campaigns <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> creative</h3>
-            <p class="sticker-desc">Client-facing campaign planning, end to end.</p>
-            <ul class="sticker-list">
-              <li><a href="#proj-newly">Newly Framed · Samsung</a></li>
-              <li><a href="#proj-mud">MUD JEANS permanent campaign</a></li>
-              <li><a href="#proj-wilson">Wilson integrated campaign</a></li>
-            </ul>
-            <a class="sticker-note" href="#cat-creative">View campaigns</a>
-          </div>
-        </div>
-      </div>
-    </section>
+/* Education */
+.edu-school { font-family: var(--font-serif); font-size: 1.5rem; }
+.edu-degree { color: var(--text-muted); margin-top: 4px; }
 
-    <!-- Work experience -->
-    <section id="experience" class="section alt-bg">
-      <div class="wrap">
-        <dl class="stats-strip" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));">
-          <div><dt style="min-height:3em;display:flex;align-items:flex-start;justify-content:center;text-align:center;line-height:1.5;margin-top:12px;">GPA, M.S. at NYU</dt><dd data-count="3.92" data-decimals="2">3.92</dd></div>
-          <div><dt style="min-height:3em;display:flex;align-items:flex-start;justify-content:center;text-align:center;line-height:1.5;margin-top:12px;">Enterprise B2B negotiations at CES</dt><dd data-count="5">5</dd></div>
-          <div><dt style="min-height:3em;display:flex;align-items:flex-start;justify-content:center;text-align:center;line-height:1.5;margin-top:12px;">Revenue lift from bundle pricing</dt><dd data-count="25" data-prefix="+" data-suffix="%">+25%</dd></div>
-          <div><dt style="min-height:3em;display:flex;align-items:flex-start;justify-content:center;text-align:center;line-height:1.5;margin-top:12px;">Bundle conversion rate</dt><dd data-count="8.5" data-decimals="1" data-suffix="%">8.5%</dd></div>
-          <div><dt style="min-height:3em;display:flex;align-items:flex-start;justify-content:center;text-align:center;line-height:1.5;margin-top:12px;">Telecom accounts analyzed</dt><dd data-count="7043" data-commas="1">7,043</dd></div>
-        </dl>
+/* Footer */
+.footer {
+  background: var(--primary);
+  color: #fff;
+  padding: 72px 0 32px;
+}
+.footer-inner h2 { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 600; margin-bottom: 12px; }
+.footer-inner > p { color: #94A3B8; margin-bottom: 28px; }
+.footer-links a {
+  color: #fff;
+  margin-right: 24px;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid #475569;
+  padding-bottom: 2px;
+  transition: border-color 0.2s var(--ease);
+}
+.footer-links a:hover { border-color: #fff; }
+.copy { margin-top: 56px; font-size: 0.8rem; color: #64748B; }
 
-        <header class="section-head">
-          <h2 style="font-size:clamp(2.2rem,4vw,3rem);"><span class="sec-no">No. 02</span> Experience</h2>
-        </header>
-        <p class="section-sub">From B2B marketing in Taiwan to startup growth and client work in New York.</p>
+/* Responsive */
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 56px; padding: 48px 0 72px; }
+  .hero-photo { order: -1; }
+  .arch-wrap { width: 280px; height: 370px; }
+  .issue-mid { display: none; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .topbar-inner { flex-direction: column; gap: 12px; padding: 14px 24px; }
+  .nav-links a { margin: 0 14px 0 0; }
+  .project { padding: 24px; }
+  .section { padding: 64px 0; }
+}
+
+/* Reduced motion: keep content visible, drop the animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rise { opacity: 1; transform: none; }
+}
 
 
+/* Page loader (adapted from Uiverse by Nawsome), theme purple */
+html.is-loading { overflow: hidden; }
 
-        <article class="exp-item reveal">
-          <div class="exp-meta">
-            <p class="exp-date">Nov 2026 to Present</p>
-            <p class="exp-place">Remote, New York</p>
-            <div class="logo-row">
-              <a class="exp-logo" href="https://wgbusinessenterprises.com/about-whitney-business-consultant/" target="_blank" rel="noopener" aria-label="WG Business Enterprises website">
-                <img class="logo-tight" src="assets/logo-wg.jpeg" alt="WG Business Enterprises logo" />
-                <span class="logo-fallback" hidden>WG Business Enterprises</span>
-              </a>
-              <span class="now-badge badge-logo"><span class="now-dot" aria-hidden="true"></span>Currently here</span>
-            </div>
-          </div>
-          <div class="exp-body">
-            <h3>WG Business Enterprises, LLC</h3>
-            <p class="exp-role">Analytics and SEO Intern</p>
-            <p class="exp-text">I collect and organize website data from GA4, Google Search Console, and the company site, then clean and validate it for reporting. I implement and check Google Tag Manager tracking, including tags and conversion events, maintain Looker dashboards, and prepare recurring traffic and content performance reports. I also run SEO audits and keyword research across service pages and blog content.</p>
-          </div>
-        </article>
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #F7F5FA;
+  transition: opacity 0.5s var(--ease), visibility 0.5s;
+}
+.site-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.site-loader__box { width: 124px; height: 124px; }
+.site-loader svg { display: block; width: 100%; height: 100%; }
 
-        <article class="exp-item reveal">
-          <div class="exp-meta">
-            <p class="exp-date">Oct 2026 to Present</p>
-            <p class="exp-place">Remote, New York</p>
-            <div class="logo-row">
-              <a class="exp-logo" href="https://holly-connect.com/" target="_blank" rel="noopener" aria-label="Holly website">
-                <img class="logo-tight" src="assets/logo-holly.png" alt="Holly logo" />
-                <span class="logo-fallback" hidden>Holly</span>
-              </a>
-              <span class="now-badge badge-logo"><span class="now-dot" aria-hidden="true"></span>Currently here</span>
-            </div>
-          </div>
-          <div class="exp-body">
-            <h3>Holly</h3>
-            <p class="exp-role">Growth Marketing Intern</p>
-            <p class="exp-text">I brainstorm and execute growth strategies to raise brand awareness and drive user acquisition. My work includes email outreach that invites community groups to join Holly. I also develop social media strategy, planning content and channel priorities to build awareness with the target audience, and contribute to go-to-market (GTM) strategy, from audience targeting and positioning to launch messaging.</p>
-          </div>
-        </article>
+.site-loader__track { stroke: #EADCF5; }
+.site-loader__ring {
+  stroke: #57068C;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: site-loader-ring 1s ease-in-out forwards;
+}
+.site-loader__check {
+  stroke: #57068C;
+  stroke-dasharray: 45;
+  stroke-dashoffset: 45;
+  animation: site-loader-check 0.2s 1s ease-in-out forwards;
+}
+@keyframes site-loader-ring {
+  0% { stroke-dashoffset: 380; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes site-loader-check {
+  0% { stroke-dashoffset: 45; }
+  100% { stroke-dashoffset: 90; }
+}
 
-        <article class="exp-item reveal">
-          <div class="exp-meta">
-            <p class="exp-date">Sep 2026 to Dec 2026</p>
-            <p class="exp-place">New York, NY</p>
-            <a class="exp-logo" href="https://www.samsung.com/us/" target="_blank" rel="noopener" aria-label="Samsung website">
-              <img src="assets/logo-samsung-gene.png" alt="Samsung logo" />
-              <span class="logo-fallback" hidden>Samsung</span>
-            </a>
-          </div>
-          <div class="exp-body">
-            <h3>Samsung</h3>
-            <p class="exp-role">Strategic Partnership Program Intern</p>
-            <p class="exp-text">As a Marketing Strategic Partnership Intern at Samsung, I helped design a holiday go-to-market campaign for The Frame and Art Store, mapping the customer journey and shaping a multi-channel plan across Instagram influencers, paid social, Amazon retail media, PR, and a serialized social microdrama. I built the attribution and unit-economics model behind the pitch, projecting 816 hardware units, 500 Art Store reactivations, $1.27M in revenue, and 408% ROI on a $250K budget. Our four-person team, GENE, won 1st place in the final pitch to Samsung executives.</p>
-          </div>
-        </article>
+@media (prefers-reduced-motion: reduce) {
+  .site-loader__ring,
+  .site-loader__check { animation: none; stroke-dashoffset: 0; }
+}
 
-        <article class="exp-item reveal">
-          <div class="exp-meta">
-            <p class="exp-date">Mar 2026 to Jun 2026</p>
-            <p class="exp-place">Remote, New York</p>
-            <a class="exp-logo" href="https://www.linkedin.com/company/cupl-app/posts/" target="_blank" rel="noopener" aria-label="cupl website">
-              <img src="assets/logo-cupl.png" alt="cupl logo" />
-              <span class="logo-fallback" hidden>cupl</span>
-            </a>
-          </div>
-          <div class="exp-body">
-            <h3>cupl</h3>
-            <p class="exp-role">Sales &amp; Growth Marketing Intern</p>
-            <p class="exp-text">For cupl's app, I ran A/B messaging tests and tracked UTM attribution across user cohorts to compare which messages performed best. I built automated dashboards the team checked daily, presented findings to guide what to fix next, and mapped the onboarding journey into funnel-based recommendations for product and marketing.</p>
-          </div>
-        </article>
 
-        <article class="exp-item reveal">
-          <div class="exp-meta">
-            <p class="exp-date">Sep 2022 to Sep 2024</p>
-            <p class="exp-place">Taoyuan, Taiwan</p>
-            <a class="exp-logo" href="https://in-win.com/en/gaming-chassis" target="_blank" rel="noopener" aria-label="In Win Development Inc. website">
-              <img src="assets/logo-inwin.png" alt="In Win Development logo" />
-              <span class="logo-fallback" hidden>In Win</span>
-            </a>
-          </div>
-          <div class="exp-body">
-            <h3>In Win Development Inc.</h3>
-            <p class="exp-role">Marketing Specialist</p>
-            <p class="exp-text">For In Win's enterprise B2B negotiations at CES, the global consumer electronics show, I supported five negotiations by building the decks and one-pagers sales used in the room. I wrote MRDs that translated customer needs into product specs, and built standardized campaign attribution dashboards. I also cleaned the transaction data behind a bundle pricing change that lifted revenue 25% at an 8.5% conversion rate.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+/* Scroll reveal: content is only hidden when JavaScript is running */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 
-    <!-- Selected projects, grouped -->
-    <section id="selected" class="section">
-    <div class="wrap">
+/* Project card hover: lift slightly and move the link arrow */
+.project {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -18px rgba(87, 6, 140, 0.35);
+  border-color: #C9B2E3;
+}
+.p-link::after {
+  content: " →";
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+.project:hover .p-link::after {
+  transform: translateX(4px);
+}
 
-        <div id="cat-analytics" class="cat-block">
-          <header class="section-head cat-head">
-            <h2 style="font-size:clamp(2.2rem,4vw,3rem);"><span class="sec-no">A.</span> Marketing analytics <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> SQL</h2>
-            <span class="tail">4 projects</span>
-          </header>
-          <p class="section-sub">Retention, funnels, and segmentation, built with SQL and clustering methods.</p>
-<article id="proj-card" class="feature feature-left reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Project deck · 14 slides</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/card-slide-01.jpg?v=1" alt="Card portfolio project slide: cover" />
-                  <img class="slide" src="assets/card-slide-12.jpg?v=1" alt="Card portfolio project slide: expected impact" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/card-slide-12.jpg?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Feature 01 · Marketing analytics</p>
-              <h3>Card Portfolio Management</h3>
-              <p class="feature-goal"><strong>Goal:</strong> find which cardholders are fading, under-using, or engaged, and what each group needs from the portfolio.</p>
-              <ul class="feature-points"><li>Analyzed 10,127 credit card accounts with SQL (public synthetic dataset).</li><li>Found that accounts using under 10% of their limit attrite at 26.5%, against a 16.1% base.</li><li>Segmented cardholders into four actionable groups and sized the spend linked to attrition.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>Background: how a card portfolio team can find where cardholders are lost, and what to do about it, using behaviour rather than card tier alone.</li><li>Data and segmentation: five SQL modules cover portfolio health, tier and segment mix, product penetration and attrition, opportunity assessment, and a rule-based segmentation into four groups.</li><li>Strategy: re-engage fading accounts before they leave, stimulate spend among under-using accounts, protect engaged multi-product holders, and add a second product for core low-product accounts. The Blue-to-Silver upgrade path covers 1,127 accounts.</li><li>Expected impact: if fading accounts recover 10% to 30% of their excess attrition, the portfolio keeps an estimated $138K to $414K in annual spend. These are scenario estimates, not forecasts.</li><li>Limits: the dataset has no fee, interchange, or delinquency fields, so the work makes no profitability or credit-risk claims.</li></ul></div>
-              <div class="p-tags"><span class="tag">SQL</span><span class="tag">Customer segmentation</span><span class="tag">Portfolio strategy</span><span class="tag">Opportunity sizing</span></div>
-              <a class="feature-link" href="https://github.com/cc9404/card_portfolio_management" target="_blank" rel="noopener">View GitHub repo →</a><a class="feature-link" href="https://drive.google.com/file/d/1WGHYknujGLKXJYT5gR5J1C7njPe5Dfmg/view?usp=sharing" target="_blank" rel="noopener" style="display:block;width:max-content;margin-top:12px;">View slides →</a>
-            </div>
-          </article>
-          <article id="proj-telco" class="feature feature-right reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Project deck · 14 slides</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/telco-slide-07.png?v=1" alt="Telco project slide: value by risk framework" />
-                  <img class="slide" src="assets/telco-slide-08.png?v=1" alt="Telco project slide: revenue at stake by quadrant" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/telco-slide-08.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Feature 02 · Marketing analytics</p>
-              <h3>Telco Customer Retention <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> Churn Analytics</h3>
-              <p class="feature-goal"><strong>Goal:</strong> find which customers churn, when they churn, and where a retention plan should step in.</p>
-              <ul class="feature-points"><li>Analyzed 7,043 telecom accounts with SQL.</li><li>Surfaced a 55.2% churn cliff in the first six months.</li><li>Showed that bundle strategies can push churn below 15%.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>Built on the IBM Telco Customer Churn dataset with MySQL 8.0, using multi-tier CTEs, NTILE and DENSE_RANK window functions, and revenue cohort modeling.</li><li>Timing: month-to-month contracts lose 55.20% of customers in the first 180 days, leaking $49,681.30 in monthly recurring revenue.</li><li>Triage: 713 high-value subscribers sit in the highest-risk tercile, carrying $50,848.85 in monthly revenue at risk. These accounts justify high-touch management.</li><li>Causes: competitor offers (33.23%) and support friction (31.40%) account for over 64% of churn.</li><li>Defense: single-play internet users churn at 52.24%. Subscribers with four or more add-ons fall under 15%, and full six-feature users reach 5.28%, while ARPU rises from $58.59 to $99.37.</li></ul></div>
-              <div class="p-tags"><span class="tag">SQL</span><span class="tag">Churn analysis</span><span class="tag">Retention</span><span class="tag">Cohort modeling</span></div>
-              <a class="feature-link" href="https://github.com/cc9404/telco_retention_and_churn_analytics" target="_blank" rel="noopener">View GitHub repo →</a><a class="feature-link" href="https://drive.google.com/file/d/1_QLJeig1EWtDcfwfKbSA8e_nT94iqXa1/view?usp=sharing" target="_blank" rel="noopener" style="display:block;width:max-content;margin-top:12px;">View slides →</a>
-            </div>
-          </article><article id="proj-ecommerce" class="feature feature-left reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Project deck · 31 slides</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/fuzzy-slide-01.png?v=1" alt="Fuzzy Factory project slide: cover" />
-                  <img class="slide" src="assets/fuzzy-slide-02.png?v=1" alt="Fuzzy Factory project slide: executive summary" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/fuzzy-slide-02.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Feature 03 · Marketing analytics</p>
-              <h3>E-Commerce Marketing Analytics</h3>
-              <p class="feature-goal"><strong>Goal:</strong> measure which traffic sources and landing pages actually drive revenue, not just clicks.</p>
-              <ul class="feature-points"><li>Six analysis modules covering traffic source ROI and landing-page funnels.</li><li>A/B lift and channel mix, read against seasonality.</li><li>Customer retention analysis to close the loop.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>An end-to-end business review of Fuzzy Factory, a synthetic e-commerce retailer, built with advanced MySQL queries.</li><li>Traffic sources: sessions, orders, and conversion rate by utm_source and campaign, with device segmentation, to judge campaign ROI and bid decisions.</li><li>Website performance: entry pages, bounce rates, funnel drop-off, and A/B test lift to find where landing pages lose visitors.</li><li>Channel portfolios: paid versus direct and organic mix, and how channels work together.</li><li>Seasonality: hour-of-day and day-of-week traffic, plus holiday sales spikes, to plan spend by time.</li><li>Product and user level: sales velocity, cross-sell funnels, refund rates, and AOV, then repeat visitor rates, time-to-repeat, and repeat conversion.</li></ul></div>
-              <div class="p-tags"><span class="tag">SQL</span><span class="tag">A/B testing</span><span class="tag">Channel ROI</span><span class="tag">Funnel analysis</span></div>
-              <a class="feature-link" href="https://github.com/cc9404/sql_analysis_ethan_chou" target="_blank" rel="noopener">View GitHub repo →</a><a class="feature-link" href="https://drive.google.com/file/d/1omuU7B_EsaUdekRZ99d5S9XwJmT6RBGP/view?usp=sharing" target="_blank" rel="noopener" style="display:block;width:max-content;margin-top:12px;">View slides →</a>
-            </div>
-          </article><article id="proj-rfm" class="feature feature-right reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Project deck · 18 slides</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/rfm-slide-01.png?v=1" alt="RFM project slide: cover" />
-                  <img class="slide" src="assets/rfm-slide-02.png?v=1" alt="RFM project slide: the method" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/rfm-slide-02.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Feature 04 · Marketing analytics</p>
-              <h3>Customer Segmentation <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> RFM Scoring</h3>
-              <p class="feature-goal"><strong>Goal:</strong> split UK retail customers into groups that each need a different retention strategy.</p>
-              <ul class="feature-points"><li>Quartile-based RFM scoring on recency, frequency, and monetary value.</li><li>Customer-level aggregation from raw transactions to find high-value customers.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>Uses the UCI Machine Learning Repository's Online Retail dataset of UK transactions.</li><li>Cleans the raw transactions, aggregates them to one row per customer, and builds RFM features from recency, frequency, and monetary value.</li><li>Scores each customer by quartile, then groups them into customer-value segments.</li><li>Visualizes the segments to support retention and targeted marketing decisions.</li></ul></div>
-              <div class="p-tags"><span class="tag">RFM modeling</span><span class="tag">Segmentation</span><span class="tag">Customer value</span></div>
-              <a class="feature-link" href="https://github.com/cc9404/market_segmentation_portfolio/tree/main/uk_online_retail_rfm_segmentation" target="_blank" rel="noopener">View GitHub repo →</a><a class="feature-link" href="https://drive.google.com/file/d/1Pss6fpPh0cSmJwPi6Waa8U3Dh58GupUW/view?usp=sharing" target="_blank" rel="noopener" style="display:block;width:max-content;margin-top:12px;">View slides →</a>
-            </div>
-          </article><article id="proj-basket" class="feature feature-left reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Project deck · 15 slides</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/mba-slide-01.png?v=1" alt="Market basket analysis slide: cover" />
-                  <img class="slide" src="assets/mba-slide-02.png?v=1" alt="Market basket analysis slide: executive summary" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/mba-slide-02.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Feature 05 · Marketing analytics</p>
-              <h3>Market Basket Analysis</h3>
-              <p class="feature-goal"><strong>Goal:</strong> find which products customers buy together, and use those pairings to design bundles and cross-sell offers.</p>
-              <ul class="feature-points"><li>Apriori association rules on 380 French transaction baskets covering 1,541 products.</li><li>Filtered for lift of at least 2.0 and confidence of at least 60%.</li><li>Recommended partyware bundles, tiered collector pricing, and checkout cross-sells.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>Cleaned 541K+ raw transactions down to 380 French baskets covering 1,541 products, removing cancellations, postage fees, and non-merchandise codes.</li><li>Mined association rules with the Apriori algorithm, keeping only pairs with lift of at least 2.0 and confidence of at least 60%.</li><li>The network graph separates the catalog into communities: partyware (paper cups, plates, napkins), retro alarm clocks, children's cutlery, and skull-themed tableware.</li><li>The lift heatmap shows strong co-purchase inside each community, such as lift of 12.57 for children's cutlery and 13.82 for skull tableware. Alarm clocks bought across colors still show lift above 7.2, which points to collectors building a set rather than swapping one color for another.</li><li>Recommendations: a "Picnic Essentials Kit" with a 10% to 12% bundle discount, tiered pricing on alarm clocks ("Buy 2, Get 15% Off"), a checkout cross-sell for cutlery, and co-locating associated products in adjacent warehouse aisles.</li></ul></div>
-              <div class="p-tags"><span class="tag">Apriori</span><span class="tag">Association rules</span><span class="tag">Cross-selling</span><span class="tag">Network graph</span></div>
-              <a class="feature-link" href="https://github.com/cc9404/market_basket_analysis_portfolio" target="_blank" rel="noopener">View GitHub repo →</a><a class="feature-link" href="https://drive.google.com/file/d/1Zt56Eftjq0VQY5L4dF3nB_j_MZArBa1B/view?usp=sharing" target="_blank" rel="noopener" style="display:block;width:max-content;margin-top:12px;">View slides →</a>
-            </div>
-          </article>
-        </div>
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .project, .project:hover { transform: none; transition: none; }
+  .p-link::after, .project:hover .p-link::after { transition: none; transform: none; }
+}
 
-        <div id="cat-strategy" class="cat-block">
-          <header class="section-head cat-head">
-            <h2 style="font-size:clamp(2.2rem,4vw,3rem);"><span class="sec-no">B.</span> Brand <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> growth strategy</h2>
-            <span class="tail">2 projects</span>
-          </header>
-          <p class="section-sub">Board-level plans and competitive strategy.</p>
-<article id="proj-lvmh" class="feature feature-left reveal">
-            <div class="feature-media" aria-hidden="false" style="min-width:0;max-width:100%;overflow:visible;">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Board deck · 30 slides</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/lvmh-cover.png?v=1" alt="LVMH Strategic Plan Presentation 2026-2030, cover slide" />
-                  <img class="slide" src="assets/lvmh-team.png?v=1" alt="LVMH Strategic Plan team slide" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/lvmh-team.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Team project · Board presentation</p>
-              <h3>LVMH Strategic Plan, 2026 to 2030</h3>
-              <p class="feature-goal"><strong>Goal:</strong> turn LVMH's 2026 to 2030 growth opportunity into an execution-ready plan for the annual board meeting.</p>
-              <ul class="feature-points"><li>A six-person team presented the plan at LVMH's annual board meeting, targeting $8B in incremental revenue and $1.4B in net income by 2030.</li><li>My role: multi-sensory experience design, launch and activation strategy, and financial implications.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>The plan has three strategies. Strategy 1, emerging markets in India and the GCC, adds $4.0B in revenue and $720M in net income. Strategy 2, the LVMH Multi-Sensory Art Studio in the EU and US, adds $3.5B and $700M. Strategy 3, in-maison brand collaborations, adds $492M and $73.7M.</li><li>The market case: India's luxury demand is projected to grow 3.5x by 2030, with 27 global brands entering India in the last two years. The GCC luxury market is $16.93B (2024) and is growing at a 10.15% CAGR through 2030, with more than half of its affluent buyers under 30.</li><li>Execution: 8 flagships across Saudi Arabia, UAE, and Qatar/Kuwait, plus 8 in India, rolled out in phases, with Phase 2 scaling only on KPIs. The plan also aims to bring GCC spending that now goes to LVMH in Europe back home.</li><li>Financials for Strategy 1: estimated sales of $4.00B, a 67% gross margin, and an 18% net margin. The payback case shows a 1-year-6-month payback and a 22% ROI on a $965M investment.</li><li>Competition: in India, Estée Lauder is partnering with designer Sabyasachi and plans local manufacturing. In the GCC, Chanel, Hermès, Richemont, and Kering are expanding with new boutiques. LVMH's edge is its Multi-Maison portfolio and flagship clusters, which help it secure prime sites.</li></ul></div>
-              <div class="p-tags"><span class="tag">Strategy</span><span class="tag">Luxury</span><span class="tag">Board presentation</span><span class="tag">Multi-sensory</span></div>
-              <a class="feature-link" href="https://drive.google.com/file/d/1tJBQ0XVOrdpil7DyZeQy3umxLefNyNLG/view?usp=sharing" target="_blank" rel="noopener">Read the full plan →</a>
-            </div>
-          </article><article id="proj-rxbar" class="feature feature-right reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Team deck · 23 slides</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/rxbar-cover.png?v=1" alt="RX Bar Growth Strategy cover slide" />
-                  <img class="slide" src="assets/rxbar-landscape.png?v=1" alt="RX Bar competitive landscape slide" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/rxbar-landscape.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Team project · Competitive strategy</p>
-              <h3>RX Bar Growth Strategy</h3>
-              <p class="feature-goal"><strong>Goal:</strong> defend RXBAR in a category where clean-label is no longer enough to win, and find the next growth segments.</p>
-              <ul class="feature-points"><li>Protect, Extend, and Explore: defend the core, reach women's health and children's nutrition, then lead the functional snacking shift.</li><li>Three growth segments for the next three to five years, each with its own way to win.</li><li>A five-year roadmap that moves RXBAR from a clean-label snack brand into a broader functional wellness platform.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>Team project with Shuran Cheng, Ethan Chou, Natthaya Kangsanarak, Ariella Li, and Hazel Liu.</li><li>Where RXBAR competes: the protein bar and better-for-you snack bar categories. Core consumers are fitness-oriented people and clean-label seekers. The brand is sold through Whole Foods, Target, Costco, gyms, and e-commerce.</li><li>The problem: transparency is now table stakes. KIND and Clif Bar have improved ingredient messaging and reduced sugar, so clean-label no longer sets RXBAR apart. Big brands compete on scale and taste, and small brands compete on specialization and function.</li><li>Protect: defend the core active-consumer and clean-label base.</li><li>Extend: reach women's health (iron, collagen, hormonal health) and children's nutrition, where RX Kids is already launched and parents want clean-label, low-sugar snacks.</li><li>Explore: lead the functional snacking shift with new product lines that use real ingredients, such as adaptogens and nootropics, on the clean-label platform.</li><li>Winning position: other brands are indulgent (taste-first), performance (function-first), or functional but complex. RXBAR owns the space between simple and functional.</li><li>Roadmap: Year 1 to 2 protect and build, Year 2 to 3 enter and innovate, Year 3 to 5 scale and acquire, with 1 to 2 targeted acquisitions in functional snacking, women's health, and children's nutrition.</li><li>Capabilities to win: product innovation, consumer insights and personalization, digital and CRM, omnichannel distribution, and brand education.</li></ul></div>
-              <div class="p-tags"><span class="tag">Competitive analysis</span><span class="tag">Growth segments</span><span class="tag">Roadmap</span><span class="tag">Acquisition</span></div>
-              <a class="feature-link" href="https://drive.google.com/file/d/1IJ08F8kEBdjyS67KhBuU0sZsb_Iffu0I/view?usp=sharing" target="_blank" rel="noopener">Read the full plan →</a>
-            </div>
-          </article>
-        </div>
 
-        <div id="cat-creative" class="cat-block">
-          <header class="section-head cat-head">
-            <h2 style="font-size:clamp(2.2rem,4vw,3rem);"><span class="sec-no">C.</span> Campaigns <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> creative</h2>
-            <span class="tail">2 projects</span>
-          </header>
-          <p class="section-sub">Client-facing campaigns, from planning to measurable results.</p>
+/* ---------- Section numbering ---------- */
+.sec-no {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #57068C;
+  margin-right: 14px;
+  vertical-align: middle;
+}
+.cat-block + .cat-block { margin-top: 72px; }
+.cat-head { margin-bottom: 32px; }
 
-          <article id="proj-newly" class="feature feature-left reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Campaign deck</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/newly-framed-cover.png?v=1" alt="Newly Framed campaign cover slide" />
-                  <img class="slide" src="assets/newly-framed-team.png?v=1" alt="GENE Agency team slide" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/newly-framed-team.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Team project · Samsung campaign</p>
-              <h3>Newly Framed · Samsung</h3>
-              <p class="feature-goal"><strong>Goal:</strong> turn The Frame and Art Store into a holiday choice through a shoppable micro-drama series aimed at young home movers.</p>
-              <ul class="feature-points"><li>Won 1st place among competing graduate teams in the final pitch to Samsung executives.</li><li>Built the cross-channel attribution and unit-economics model: $250K budget, $1.27M projected revenue, 408% ROI.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>A six-episode series following a couple through their first holiday season in NYC, released on Samsung's Instagram so the art on The Frame becomes part of the story.</li><li>Identified high-intent new movers as the core growth segment and designed a multi-channel plan across Instagram influencers, paid social, Amazon retail media, PR, and microdrama content.</li></ul></div>
-              <div class="p-tags"><span class="tag">Campaign strategy</span><span class="tag">Microdrama</span><span class="tag">Attribution</span><span class="tag">ROI</span></div>
-              <a class="feature-link" href="https://drive.google.com/file/d/1ekWIszd3kfgh8chs0ANFiXKxdx5kO8wg/view?usp=sharing" target="_blank" rel="noopener">Read the full plan →</a>
-            </div>
-          </article>
+/* ---------- Category stickers ---------- */
+.stickers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.sticker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 28px 26px;
+  background: #FFFFFF;
+  border: 1px solid #1A1A1A;
+  border-radius: 6px;
+  color: #1A1A1A;
+  text-decoration: none;
+}
+.sticker:focus-visible { outline: 2px solid #57068C; outline-offset: 4px; }
+.sticker-count {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5A5566;
+}
+.sticker h3 {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.sticker p { font-size: 0.92rem; color: #5A5566; }
+.sticker-note {
+  margin-top: auto;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: #57068C;
+}
 
-          <article id="proj-mud" class="feature feature-right reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Campaign deck</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/mud-cover.png?v=1" alt="MUD JEANS Client Permanent Campaign Plan cover slide" />
-                  <img class="slide" src="assets/mud-circular.png?v=1" alt="MUD JEANS circular use slide" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/mud-circular.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Team project · Client campaign</p>
-              <h3>MUD JEANS Client Permanent Campaign Plan</h3>
-              <p class="feature-goal"><strong>Goal:</strong> design a permanent campaign that makes leasing and repairing MUD JEANS feel easy and desirable, and prove the impact with measurable marketing efficiency.</p>
-              <ul class="feature-points"><li>Presented to the client on 29 April 2026 by a six-person team.</li><li>My role: the ROMI framework, turning insights into impact with measurable marketing efficiency.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>MUD replaces the traditional buy, wear, discard model with a wear, return, repair, reuse system. Each pair is built for durability and multiple life cycles, with free repairs and leasing.</li><li>Four key problems: the adoption barrier of circular models, a premium price that is hard to justify, friction in conversion and the customer experience, and scaling circularity in a crowded market.</li><li>The impact formula combines resonance (great design, comfort, and fit) with alignment (running circularity as a service, with proof) to create stakeholder value, social impact, and business advantage through trust and lifetime value.</li><li>The core insight: the barrier is psychology rather than sustainability. Consumers support circularity, but leasing feels unfamiliar and complex. The opportunity is to simplify and normalize leasing as an easy, desirable entry point.</li><li>The ROMI framework connects these insights to measurable marketing efficiency, showing what we did and how it creates impact.</li></ul></div>
-              <div class="p-tags"><span class="tag">Campaign planning</span><span class="tag">Client work</span><span class="tag">ROMI</span><span class="tag">Sustainability</span></div>
-              <a class="feature-link" href="https://drive.google.com/file/d/1aR94PrEs-Xv6c2sBclZJNQo0X1Xp7eSU/view?usp=sharing" target="_blank" rel="noopener">Read the full plan →</a>
-            </div>
-          </article>
+/* ---------- Experience ---------- */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #1A1A1A;
+  border-radius: 10px;
+  background: #F7F5FA;
+  margin-bottom: 64px;
+}
+.stats-strip > div {
+  padding: 26px 18px;
+  text-align: center;
+  border-left: 1px solid #E4DDEC;
+}
+.stats-strip > div:first-child { border-left: 0; }
+.stats-strip > div { display: flex; flex-direction: column-reverse; }
+.stats-strip dd {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 2.2rem;
+  color: #57068C;
+  line-height: 1.1;
+}
+.stats-strip dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5A5566;
+  margin-top: 8px;
+}
+.exp-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  padding: 36px 0;
+  border-top: 1px solid #E4DDEC;
+}
+.exp-date {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.exp-place { font-size: 0.85rem; color: #5A5566; margin-top: 4px; }
+.exp-body h3 {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+}
+.exp-body h3 em { font-style: italic; color: #57068C; }
+.exp-body ul { display: grid; gap: 10px; }
+.exp-body li {
+  position: relative;
+  padding-left: 18px;
+  color: #3A3545;
+  font-size: 0.97rem;
+}
+.exp-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #57068C;
+}
 
-          <article id="proj-wilson" class="feature feature-left reveal">
-            <div class="feature-media" aria-hidden="false">
-              <div class="deck" data-deck>
-                <div class="deck-badge">Campaign deck</div>
-                <div class="deck-main">
-                  <img class="slide is-active" src="assets/wilson-tagline.png?v=1" alt="Wilson tagline and logo slide" />
-                  <img class="slide" src="assets/wilson-victory.png?v=1" alt="Wilson Victory Hub pop-up slide" />
-                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
-                </div>
-                <div class="deck-thumb"><img src="assets/wilson-victory.png?v=1" alt="" /></div>
-              </div>
-            </div>
-            <div class="feature-body">
-              <p class="feature-kicker">Integrated campaign</p>
-              <h3>Wilson Marketing Plan</h3>
-              <p class="feature-goal"><strong>Goal:</strong> reposition Wilson as a modern, inclusive sports brand through an integrated campaign that combines UGC, out-of-home, experiential, and influencer-led storytelling.</p>
-              <ul class="feature-points"><li>Tagline: Unite Through Sport, built on the fact that only 53.8% of young Americans played any sport in 2022.</li><li>Target audience: ages 25 to 54, $50k+ household income, in major urban cities.</li></ul>
-              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
-              <div class="feature-story" hidden><ul class="story-list"><li>Executive summary: reposition and refresh Wilson's imagery through people-powered storytelling, an integrated multi-channel approach, and the #ShareAWilson participation engine.</li><li>Media mix: social, UGC, and influencers 35%, out-of-home 20%, experiential events 20%, athlete collaborations 10%, paid social retargeting 7%, CRM 6%, and YouTube 2%.</li><li>Creative execution: an OOH pixel reveal across NYC, geo-targeted to high-traffic zones, sparks intrigue and launches #ShareAWilson as a cultural moment.</li><li>Online: the #ShareAWilson UGC engine and social momentum waves, including a Sound of Victory challenge.</li><li>Offline: a Wilson Victory Hub pop-up in SoHo, with pop-up court events that let people experience real community play.</li><li>PR message: "Sports belong to everyone." The tactics include local influencer stories and featuring real community players.</li></ul></div>
-              <div class="p-tags"><span class="tag">Integrated campaign</span><span class="tag">UGC</span><span class="tag">OOH</span><span class="tag">Influencer</span><span class="tag">Experiential</span></div>
-              <a class="feature-link" href="https://drive.google.com/file/d/12T5RK3naawOm6v4fU2voDIpWHQQ1rkme/view?usp=sharing" target="_blank" rel="noopener">Read the full plan →</a>
-            </div>
-          </article>
+/* ---------- Education ---------- */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.edu-card {
+  background: #FFFFFF;
+  border: 1px solid #1A1A1A;
+  border-radius: 12px;
+  padding: 34px 30px;
+}
+.edu-date {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #57068C;
+}
+.edu-card h3 {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  margin: 10px 0 10px;
+}
+.edu-degree { font-size: 0.85rem; font-weight: 600; color: #3A3545; }
+.edu-note { font-size: 0.9rem; color: #5A5566; margin-top: 12px; }
 
-        </div>
+/* ---------- Toolkit ---------- */
+.cert-list { display: grid; gap: 8px; font-size: 0.9rem; color: #3A3545; }
 
-    </div>
-  </section>
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .stickers { grid-template-columns: 1fr; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .stats-strip > div:nth-child(3) { border-left: 0; }
+  .stats-strip > div:nth-child(n+3) { border-top: 1px solid #E4DDEC; }
+  .exp-item { grid-template-columns: 1fr; gap: 14px; }
+  .edu-grid { grid-template-columns: 1fr; }
+}
 
-  <section id="education" class="section alt-bg">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 style="font-size:clamp(2.2rem,4vw,3rem);"><span class="sec-no">No. 03</span> Education</h2>
-          <span class="tail">New York · Seoul · Kaohsiung</span>
-        </header>
-        <p class="section-sub">A language foundation, now trained in marketing analytics at NYU.</p>
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .sticker:hover { transition: none; transform: none; }
+  .sticker.is-stamped { animation: none; }
+}
 
-        <div class="edu-grid">
-          <article class="edu-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="edu-inner">
-              <div class="edu-face edu-front">
-                <div class="edu-logo"><img src="assets/logo-nyu.jpg" alt="New York University logo" /></div>
-                <p class="edu-date">Expected May 2027</p>
-                <h3>New York University</h3>
-                <p class="edu-degree">M.S. Integrated Marketing (Marketing Analytics) · GPA 3.92</p>
-                <span class="edu-hint">Tap to read more <span aria-hidden="true">+</span></span>
-              </div>
-              <div class="edu-face edu-back">
-                <p class="edu-back-label">New York University</p>
-                <p class="edu-desc">At NYU I focus on turning customer and campaign data into actionable insights through experimentation, reporting, and strategic storytelling. Coursework covers attribution, experimental design, and predictive modeling.</p>
-                <span class="edu-hint">Tap to close <span aria-hidden="true">×</span></span>
-              </div>
-            </div>
-          </article>
-          <article class="edu-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="edu-inner">
-              <div class="edu-face edu-front">
-                <div class="edu-logo"><img src="assets/logo-wenzao.jpg" alt="Wenzao Ursuline University of Languages logo" /></div>
-                <p class="edu-date">2022</p>
-                <h3>Wenzao Ursuline University of Languages</h3>
-                <p class="edu-degree">B.A. English · GPA 3.6</p>
-                <span class="edu-hint">Tap to read more <span aria-hidden="true">+</span></span>
-              </div>
-              <div class="edu-face edu-back">
-                <p class="edu-back-label">Wenzao Ursuline University of Languages</p>
-                <p class="edu-desc">Four years of English studies built the bilingual foundation I bring to marketing work, moving between English and Mandarin with clients and teammates.</p>
-                <span class="edu-hint">Tap to close <span aria-hidden="true">×</span></span>
-              </div>
-            </div>
-          </article>
-          <article class="edu-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="edu-inner">
-              <div class="edu-face edu-front">
-                <div class="edu-logo"><img src="assets/logo-cuk.jpg" alt="The Catholic University of Korea logo" /></div>
-                <p class="edu-date">Aug. – Dec. 2020</p>
-                <h3>The Catholic University of Korea</h3>
-                <p class="edu-degree">Exchange Program · Division of Foreign Language &amp; Literature · GPA 4.17 / 4.5</p>
-                <span class="edu-hint">Tap to read more <span aria-hidden="true">+</span></span>
-              </div>
-              <div class="edu-face edu-back">
-                <p class="edu-back-label">The Catholic University of Korea</p>
-                <p class="edu-desc">A semester in Seoul through the exchange program. The experience broadened how I work across cultures, which I carry into international marketing projects.</p>
-                <span class="edu-hint">Tap to close <span aria-hidden="true">×</span></span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+/* Phone: keep section titles on one or two lines */
+@media (max-width: 600px) {
+  .section-head { flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .section-head h2 { font-size: 1.6rem; }
+  .section-head .tail { display: none; }
+  .project-actions { gap: 14px 20px; }
+}
 
-    <!-- Toolkit -->
-    <section id="toolkit" class="section">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 style="font-size:clamp(2.2rem,4vw,3rem);"><span class="sec-no">No. 04</span> Toolkit</h2>
-          <span class="tail">Skills &amp; certifications</span>
-        </header>
-        <p class="section-sub">The analytics tools and languages I work in every day.</p>
 
-        <div class="tk-grid">
-          <div class="tk-card">
-            <h3 class="tk-title">Marketing</h3>
-            <div class="tk-chips"><span class="tk-chip">B2B marketing</span><span class="tk-chip">Product marketing</span><span class="tk-chip">CRM</span><span class="tk-chip">SEO</span><span class="tk-chip">Content marketing</span><span class="tk-chip">Email marketing</span><span class="tk-chip">Google Ads search</span><span class="tk-chip">Campaign reports</span><span class="tk-chip">Stakeholder presentations</span><span class="tk-chip">Audience segmentation</span><span class="tk-chip">Marketing strategy</span></div>
-          </div>
-          <div class="tk-card">
-            <h3 class="tk-title">Data <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> analytics</h3>
-            <div class="tk-chips"><span class="tk-chip">SQL</span><span class="tk-chip">Tableau</span><span class="tk-chip">GA4</span><span class="tk-chip">A/B testing</span><span class="tk-chip">UTM attribution</span><span class="tk-chip">Funnel analysis</span><span class="tk-chip">KPI reporting</span><span class="tk-chip">RFM segmentation</span><span class="tk-chip">Churn modeling</span><span class="tk-chip">Cohort analysis</span><span class="tk-chip">Customer lifetime value</span><span class="tk-chip">Predictive modeling</span><span class="tk-chip">Experimental design</span><span class="tk-chip">Data visualization</span></div>
-          </div>
-          </div>
-        <p class="tk-langs"><span>Languages</span>Mandarin (native) &nbsp;·&nbsp; English (fluent)</p>
+/* ---------- Current role ---------- */
+.now-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #EADCF5;
+  color: #57068C;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.now-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #57068C;
+}
+.now-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #57068C;
+  opacity: 0;
+  animation: now-pulse 1.8s ease-out infinite;
+}
+@keyframes now-pulse {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .now-dot::after { animation: none; opacity: 0; }
+}
 
-        <div class="tk-certs" id="certs">
-          <h3 class="tk-title">Licenses <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> certifications</h3>
-          <div class="cert-filters" role="tablist" aria-label="Filter certifications by skill">
-            <button class="cert-filter is-on" data-filter="all" type="button">All <span>9</span></button>
-            <button class="cert-filter" data-filter="digital" type="button">Digital marketing <span>4</span></button>
-            <button class="cert-filter" data-filter="ai" type="button">Generative AI <span>3</span></button>
-            <button class="cert-filter" data-filter="analytics" type="button">Analytics &amp; business <span>2</span></button>
-          </div>
-          <ul class="cert-grid"><li class="cert-card" data-cat="digital" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/google.png" alt="Google logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='G';" /></span><div class="cert-text"><span class="cert-name">Google Ads Search Professional Certification</span><span class="cert-meta">Google Digital Academy (Skillshop) · Oct 2026</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><a class="cert-open" href="https://skillshop.credential.net/17beedde-0b40-4712-bd2b-b526b47fe08c" target="_blank" rel="noopener">View credential ↗</a></div></li><li class="cert-card" data-cat="digital" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/hubspot.png" alt="HubSpot logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='HS';" /></span><div class="cert-text"><span class="cert-name">HubSpot Marketing Hub Software</span><span class="cert-meta">HubSpot Academy · Jan 2026</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><a class="cert-open" href="https://app-na2.hubspot.com/academy/achievements/t6tjb9n9/en/1/ethan-chou/hubspot-marketing-hub-software" target="_blank" rel="noopener">View credential ↗</a></div></li><li class="cert-card" data-cat="ai" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/ama.png" alt="American Marketing Association logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='AMA';" /></span><div class="cert-text"><span class="cert-name">Generative AI for Marketing Professional Certificate</span><span class="cert-meta">American Marketing Association · Aug 2025</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><a class="cert-open" href="https://www.linkedin.com/learning/certificates/1e2be81a05d2a5a4210177c13303628fb29140ede7d7e53e151e7cfe35cdbdff/" target="_blank" rel="noopener">View credential ↗</a></div></li><li class="cert-card" data-cat="ai" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/google.png" alt="Google logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='G';" /></span><div class="cert-text"><span class="cert-name">AI-Powered Performance Ads Certification</span><span class="cert-meta">Google · Aug 2025</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><a class="cert-open" href="https://skillshop.credential.net/0c33acc6-8986-4a65-b67c-645bf757414c" target="_blank" rel="noopener">View credential ↗</a></div></li><li class="cert-card" data-cat="digital" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/mailchimp.png" alt="Intuit Mailchimp logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='MC';" /></span><div class="cert-text"><span class="cert-name">Email Marketing Professional Certificate</span><span class="cert-meta">Intuit Mailchimp · Jul 2025</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><a class="cert-open" href="https://www.linkedin.com/learning/certificates/87dc3c28c6df6bda98bbea5935ce043d0be8740a43cad90ded14001d6c64f1e7/" target="_blank" rel="noopener">View credential ↗</a></div></li><li class="cert-card" data-cat="digital" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/cmi.png" alt="Content Marketing Institute logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='CMI';" /></span><div class="cert-text"><span class="cert-name">Digital Marketing Professional Certificate</span><span class="cert-meta">Content Marketing Institute · Jul 2025</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><a class="cert-open" href="https://www.linkedin.com/learning/certificates/314370c58b31dc8fd058fafc997cd4d6a4f5bb86f4bf9c901255a8a497a80bfb/" target="_blank" rel="noopener">View credential ↗</a></div></li><li class="cert-card" data-cat="analytics" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/microsoft.png" alt="Microsoft & LinkedIn logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='MS';" /></span><div class="cert-text"><span class="cert-name">Career Essentials in Business Analysis</span><span class="cert-meta">Microsoft & LinkedIn · Jul 2025</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><a class="cert-open" href="https://www.linkedin.com/learning/certificates/9bfc3b7d9fa63d18454345eb77e34d6be775e858e2e928a159198a18660a0abd/" target="_blank" rel="noopener">View credential ↗</a></div></li><li class="cert-card" data-cat="ai" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/microsoft.png" alt="Microsoft logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='MS';" /></span><div class="cert-text"><span class="cert-name">Generative AI for Marketing with Microsoft 365 Copilot</span><span class="cert-meta">Microsoft · Jun 2025</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><a class="cert-open" href="https://www.linkedin.com/learning/certificates/246419645cd750f8dd4290a928be9ede0759d89828cf49b99b7e7a620c5a5993/" target="_blank" rel="noopener">View credential ↗</a></div></li><li class="cert-card" data-cat="analytics" tabindex="0" role="button" aria-expanded="false"><div class="cert-top"><span class="cert-logo"><img src="assets/google.png" alt="Google logo" onerror="var p=this.parentNode; p.classList.add('is-mono'); p.textContent='G';" /></span><div class="cert-text"><span class="cert-name">Google Analytics Certification</span><span class="cert-meta">Google · Jun 2025</span></div><span class="cert-caret" aria-hidden="true">+</span></div><div class="cert-detail"><span class="cert-open is-off">Credential link not available</span></div></li></ul>
-          <p class="cert-hint">Select a certificate to see its credential link.</p>
-        </div>
-      </div>
-    </section>
 
-  </main>
+/* ---------- Company logos (left column) ---------- */
+.exp-logo {
+  position: relative;
+  margin-top: 18px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+.exp-logo img {
+  display: block;
+  max-width: 160px;
+  max-height: 64px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+.logo-fallback {
+  display: none;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-size: 1.1rem;
+  color: #1A1A1A;
+}
+.exp-logo.is-missing img { display: none; }
+.exp-logo.is-missing .logo-fallback { display: block; }
 
-  <!-- Résumé: opens the full résumé on its own page -->
-  <section id="resume" class="section alt-bg">
-    <div class="wrap">
-      <header class="section-head">
-        <h2 style="font-size:clamp(2.2rem,4vw,3rem);"><span class="sec-no">No. 05</span> Resume</h2>
-        <span class="tail">PDF · one page</span>
-      </header>
-      <p class="section-sub">A one-page summary of my experience, skills, and projects.</p>
-      <div class="resume-actions">
-        <a class="btn-solid" href="resume.html">View resume →</a>
-        <a class="btn-ghost" href="assets/Ethan_Chou_Resume.pdf" download>Download PDF ↓</a>
-      </div>
-    </div>
-  </section>
 
-  <footer id="contact" class="footer">
-    <div class="wrap footer-inner">
-      <div class="ft-grid">
-        <div class="ft-left">
-          <p class="ft-eyebrow">Get in touch</p>
-          <h2>Let's connect</h2>
-          <p class="ft-lede">Looking for marketing analytics roles where data shapes the next campaign.</p>
-        </div>
-        <ul class="ft-links">
-          <li><a href="mailto:cc9404@nyu.edu"><span class="ft-label">Email</span><span class="ft-value">cc9404@nyu.edu</span><span class="ft-arrow" aria-hidden="true">→</span></a></li>
-          <li><a href="tel:+12016588931"><span class="ft-label">Phone</span><span class="ft-value">+1 (201) 658-8931</span><span class="ft-arrow" aria-hidden="true">→</span></a></li>
-          <li><a href="https://www.linkedin.com/in/chun-yang-ethan-c-8ba158365" target="_blank" rel="noopener"><span class="ft-label">LinkedIn</span><span class="ft-value">chun-yang-ethan-c</span><span class="ft-arrow" aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/cc9404" target="_blank" rel="noopener"><span class="ft-label">GitHub</span><span class="ft-value">github.com/cc9404</span><span class="ft-arrow" aria-hidden="true">↗</span></a></li>
-        </ul>
-      </div>
-      <p class="copy">© 2026 Ethan Chou</p>
-    </div>
-  </footer>
+/* ---------- Experience layout, refined ---------- */
+.exp-item {
+  grid-template-columns: 240px 1fr;
+  gap: 56px;
+  padding: 44px 0;
+  border-top: 1px solid #E4DDEC;
+}
+.exp-item:first-of-type { border-top: 1px solid #1A1A1A; }
+.exp-meta .exp-date {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1A1A1A;
+}
+.exp-place { font-size: 0.9rem; color: #5A5566; margin-top: 6px; }
+.exp-logo {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 22px;
+  min-height: 88px;
+  text-decoration: none;
+  color: #1A1A1A;
+}
+.exp-logo img {
+  display: block;
+  max-width: 200px;
+  max-height: 88px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+  transition: opacity 0.25s var(--ease);
+}
+.exp-logo:hover img { opacity: 0.75; }
+.exp-logo:focus-visible { outline: 2px solid #57068C; outline-offset: 4px; }
+.exp-body h3 {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.exp-role {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #57068C;
+  margin-bottom: 22px;
+}
+.exp-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #3A3545;
+  max-width: 62ch;
+}
+.exp-body ul { display: none; }
+@media (max-width: 860px) {
+  .exp-item { grid-template-columns: 1fr; gap: 16px; }
+}
 
-  <script src="script.js"></script>
-  <script>
-  (function () {
-    var strip = document.querySelector('.stats-strip');
-    if (!strip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!('IntersectionObserver' in window)) return;
-    var figures = strip.querySelectorAll('dd[data-count]');
-    function format(value, dd) {
-      var d = parseInt(dd.dataset.decimals || '0', 10);
-      var s = value.toFixed(d);
-      if (dd.dataset.commas) s = Number(s).toLocaleString('en-US');
-      return (dd.dataset.prefix || '') + s + (dd.dataset.suffix || '');
-    }
-    figures.forEach(function (dd) { dd.textContent = format(0, dd); });
-    function run() {
-      var t0 = null, dur = 1400;
-      function step(ts) {
-        if (t0 === null) t0 = ts;
-        var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-        figures.forEach(function (dd) { dd.textContent = format(parseFloat(dd.dataset.count) * e, dd); });
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { run(); io.disconnect(); }
-    }, { threshold: 0.25 });
-    io.observe(strip);
-  })();
-  </script>
 
-  <script>
-  (function () {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('[data-deck]').forEach(function (deck) {
-      var slides = deck.querySelectorAll('.slide');
-      var dots = deck.querySelectorAll('.dot');
-      var thumb = deck.querySelector('.deck-thumb img');
-      if (!slides.length || !thumb) return;
-      var current = 0, paused = false;
-      function show(n) {
-        current = n;
-        slides.forEach(function (sl, k) { sl.classList.toggle('is-active', k === n); });
-        dots.forEach(function (d, k) { d.classList.toggle('is-on', k === n); });
-        thumb.src = slides[(n + 1) % slides.length].getAttribute('src');
-      }
-      dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); }); });
-      deck.addEventListener('mouseenter', function () { paused = true; });
-      deck.addEventListener('mouseleave', function () { paused = false; });
-      if (!reduce) {
-        setInterval(function () { if (!paused) show((current + 1) % slides.length); }, 3800);
-      }
-    });
-  })();
-  </script>
+/* ---------- Stats strip: five aligned figures ---------- */
+.stats-strip {
+  grid-template-columns: repeat(5, 1fr);
+  margin-bottom: 72px;
+}
+.stats-strip > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 30px 14px;
+  transition: background 0.35s var(--ease);
+}
+.stats-strip > div:hover { background: #EFE8F7; }
+.stats-strip dd {
+  font-variant-numeric: tabular-nums;
+  font-size: 2.1rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.stats-strip dt {
+  min-height: 2.6em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+@media (max-width: 860px) {
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .stats-strip > div:nth-child(n) { border-left: 0; border-top: 1px solid #E4DDEC; }
+  .stats-strip > div:nth-child(odd) { border-right: 1px solid #E4DDEC; }
+  .stats-strip > div:nth-child(-n+2) { border-top: 0; }
+  .stats-strip > div:last-child { grid-column: span 2; border-right: 0; }
+}
+@media (max-width: 600px) {
+  .stats-strip dd { font-size: 1.8rem; }
+}
 
-  <script>
-  (function () {
-    var root = document.querySelector('[data-kit]');
-    if (!root) return;
-    var tabs = root.querySelectorAll('[data-kit-tab]');
-    var panels = root.querySelectorAll('[data-kit-panel]');
-    function show(i) {
-      tabs.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
-      panels.forEach(function (p, k) {
-        var on = k === i;
-        p.classList.toggle('is-on', on);
-        if (on) {
-          // restart the chip animation for the newly shown panel
-          p.querySelectorAll('.kit-chip').forEach(function (c) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; });
-        }
-      });
-    }
-    tabs.forEach(function (t, k) {
-      t.addEventListener('mouseenter', function () { show(k); });
-      t.addEventListener('focus', function () { show(k); });
-      t.addEventListener('click', function () { show(k); });
-    });
-  })();
-  </script>
 
-  <script>
-  (function () {
-    document.querySelectorAll('.edu-card').forEach(function (card) {
-      function toggle() {
-        var on = card.classList.toggle('is-flipped');
-        card.setAttribute('aria-expanded', String(on));
-      }
-      card.addEventListener('click', toggle);
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-      });
-    });
-  })();
-  </script>
-</body>
-</html>
+/* ---------- Category cards: interactive ---------- */
+.sticker {
+  --rot: -1.4deg;
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  --s: 1;
+  --mx: 50%;
+  --my: 50%;
+  rotate: var(--rot);
+  translate: 0 var(--lift);
+  scale: var(--s);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease), rotate 0.4s var(--ease), translate 0.4s var(--ease),
+              scale 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+  will-change: transform;
+}
+.sticker:nth-child(1) { --rot: -1.6deg; }
+.sticker:nth-child(2) { --rot: 0.9deg; }
+.sticker:nth-child(3) { --rot: -0.7deg; }
+
+/* Glare that follows the cursor */
+.sticker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.sticker.is-active {
+  --rot: 0deg;
+  --lift: -8px;
+  --s: 1.03;
+  border-color: #57068C;
+  box-shadow: 0 22px 40px -22px rgba(87, 6, 140, 0.55);
+}
+.sticker.is-active::after { opacity: 1; }
+.sticker.is-active .sticker-note { translate: 8px 0; }
+.sticker > * { position: relative; z-index: 1; }
+.sticker-note { transition: translate 0.4s var(--ease); }
+
+/* Stamp on click uses the scale property, so it does not fight the tilt */
+.sticker.is-stamped { animation: stamp-scale 0.4s var(--ease); }
+@keyframes stamp-scale {
+  0% { scale: var(--s); }
+  40% { scale: 0.94; }
+  100% { scale: var(--s); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .sticker.is-active { transition: none; transform: none; }
+  .sticker::after { display: none; }
+  .sticker.is-stamped { animation: none; }
+}
+
+
+/* ---------- Category cards: guidance ---------- */
+.sticker-open {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: #57068C;
+  padding: 6px 11px;
+  border-radius: 999px;
+  opacity: 0;
+  translate: -6px 0;
+  transition: opacity 0.3s var(--ease), translate 0.3s var(--ease);
+  pointer-events: none;
+}
+.sticker:hover .sticker-open,
+.sticker:focus-visible .sticker-open {
+  opacity: 1;
+  translate: 0 0;
+}
+/* A soft ring on its own layer, so hover and click never restart it */
+.sticker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  animation: sticker-ring 3s ease-out infinite;
+}
+.sticker:nth-child(2)::before { animation-delay: 1s; }
+.sticker:nth-child(3)::before { animation-delay: 2s; }
+@keyframes sticker-ring {
+  0% { box-shadow: 0 0 0 0 rgba(87, 6, 140, 0.4); }
+  55%, 100% { box-shadow: 0 0 0 16px rgba(87, 6, 140, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker::before { animation: none; }
+  .sticker-open { transition: none; }
+}
+
+
+/* ---------- Nav: hover underline ---------- */
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* ---------- Paragraph typeface: Newsreader ---------- */
+.hero-copy,
+.exp-text {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 1.14rem;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
+
+
+/* ---------- Card descriptions: same typeface as paragraphs ---------- */
+.sticker p {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 1.04rem;
+  line-height: 1.55;
+  color: #3A3545;
+}
+
+
+/* ---------- Nav typeface and brand underline ---------- */
+.nav-links a {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.brand {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #57068C;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.brand:hover::after,
+.brand.is-current::after { transform: scaleX(1); }
+
+
+/* ---------- Section titles: larger, with a rule and a one-line summary ---------- */
+.section-head {
+  margin-bottom: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #1A1A1A;
+  align-items: flex-end;
+}
+.section-head h2 {
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.section-head h2 .sec-no {
+  font-size: 1.15rem;
+  vertical-align: middle;
+}
+.cat-head {
+  border-bottom: 1px solid #E4DDEC;
+  padding-bottom: 14px;
+}
+.cat-head h2 {
+  font-size: clamp(2rem, 3.6vw, 2.6rem);
+}
+.section-sub {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #3A3545;
+  margin: 18px 0 48px;
+}
+@media (max-width: 600px) {
+  .section-head h2 { font-size: 2.3rem; }
+}
+
+
+/* ---------- Section titles and summaries: refined final pass ---------- */
+.section-head h2 {
+  font-size: clamp(3.2rem, 6.4vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.section-head h2 .sec-no {
+  font-size: 1.25rem;
+  margin-right: 18px;
+}
+.cat-head h2 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: -0.015em;
+}
+.section-sub {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #3A3545;
+  margin: 16px 0 32px;
+}
+/* The header rule already separates the title; drop the extra rule above the first entry */
+#experience .exp-item:first-of-type { border-top: 0; padding-top: 0; }
+@media (max-width: 600px) {
+  .section-head h2 { font-size: 2.8rem; }
+}
+
+
+/* ---------- Feature rows (Marketing analytics): alternating layout ---------- */
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+  padding: 72px 0;
+  border-bottom: 1px solid #E4DDEC;
+}
+.feature:last-child { border-bottom: 0; }
+.feature-right .feature-media { order: 2; }
+.feature-right .feature-body { order: 1; }
+
+.feature-kicker {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #57068C;
+  margin-bottom: 12px;
+}
+.feature-body h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+.feature-goal {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #3A3545;
+  margin-bottom: 20px;
+}
+.feature-goal strong { font-weight: 600; color: #1A1A1A; }
+.feature-points { display: grid; gap: 12px; margin-bottom: 24px; }
+.feature-points li {
+  position: relative;
+  padding-left: 28px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.04rem;
+  line-height: 1.55;
+  color: #3A3545;
+}
+.feature-points li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #57068C;
+}
+.feature-toggle {
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #57068C;
+  background: none;
+  border: 0;
+  padding: 0 0 4px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.feature-toggle .plus { display: inline-block; transition: transform 0.35s var(--ease); }
+.feature-toggle[aria-expanded="true"] .plus { transform: rotate(45deg); }
+.feature-story {
+  margin: 0 0 20px;
+  padding-top: 16px;
+  border-top: 1px solid #E4DDEC;
+}
+.feature-story p {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: #3A3545;
+}
+.feature-link {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1A1A1A;
+  text-decoration: none;
+  border-bottom: 1.5px solid #1A1A1A;
+  padding-bottom: 3px;
+}
+
+/* Stacked media: a back card that slides out on hover, in front of a front card */
+.feature-media { position: relative; }
+.stack {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+}
+.stack-card {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #1A1A1A;
+  border-radius: 6px;
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+}
+.stack-card.back {
+  background: #EFE8F7;
+  transform: translate(-18px, 18px) rotate(-4deg);
+  z-index: 1;
+}
+.stack-card.front {
+  z-index: 2;
+  transform: translate(0, 0) rotate(0deg);
+  box-shadow: 0 0 0 rgba(87, 6, 140, 0);
+}
+.feature-media:hover .stack-card.back {
+  transform: translate(42px, -22px) rotate(5deg);
+}
+.feature-media:hover .stack-card.front {
+  transform: translate(-6px, -6px) rotate(-1deg);
+  box-shadow: 0 26px 44px -26px rgba(87, 6, 140, 0.55);
+}
+
+/* Placeholder art (to be replaced with real screenshots) */
+.ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-image:
+    linear-gradient(rgba(87, 6, 140, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(87, 6, 140, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.ph span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5A5566;
+  background: #FFFFFF;
+  padding: 8px 14px;
+  border: 1px dashed #B58FD6;
+  border-radius: 999px;
+}
+.ph-b { background-color: #EFE8F7; }
+
+@media (max-width: 860px) {
+  .feature { grid-template-columns: 1fr; gap: 40px; padding: 48px 0; }
+  .feature-right .feature-media,
+  .feature-right .feature-body { order: 0; }
+  .stack { max-width: 100%; }
+  .feature-media:hover .stack-card.back { transform: translate(18px, -12px) rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-card, .feature-toggle .plus { transition: none; }
+}
+
+
+/* ---------- One heading size everywhere: matches "Marketing analytics & SQL" ---------- */
+.section-head h2,
+.cat-head h2 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: -0.015em;
+}
+@media (max-width: 600px) {
+  .section-head h2,
+  .cat-head h2 { font-size: 2.2rem; }
+}
+
+
+/* ---------- Category cards sit clearly below the title rule ---------- */
+#projects .stickers {
+  margin-top: 72px;
+  padding-top: 12px;
+}
+
+
+/* ---------- Plain ampersand in headings ---------- */
+.amp {
+  font-family: 'Inter', Arial, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* ---------- Feature images: linked to GitHub, with a hover hint ---------- */
+.feature-img-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.feature-img-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.feature-img-link::after {
+  content: "View repo on GitHub ↗";
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: #57068C;
+  padding: 7px 12px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  pointer-events: none;
+}
+.feature-media:hover .feature-img-link::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ---------- Full story lists ---------- */
+.story-list { display: grid; gap: 12px; padding: 0; margin: 0; }
+.story-list li {
+  position: relative;
+  padding-left: 22px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #3A3545;
+}
+.story-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #57068C;
+}
+
+/* ---------- LVMH: slide deck showcase ---------- */
+.deck {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 11;
+  perspective: 1200px;
+}
+.deck-main {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid #1A1A1A;
+  border-radius: 10px;
+  background: #0E0B18;
+  box-shadow: 0 34px 60px -34px rgba(87, 6, 140, 0.55);
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+}
+.deck:hover .deck-main {
+  transform: rotateX(4deg) rotateY(-7deg) translateY(-6px);
+  box-shadow: 0 46px 70px -36px rgba(87, 6, 140, 0.6);
+}
+.deck .slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.9s var(--ease), transform 1.4s var(--ease);
+}
+.deck .slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.deck-thumb {
+  position: absolute;
+  width: 44%;
+  right: -7%;
+  bottom: -9%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #1A1A1A;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.45);
+  transform: rotate(-5deg);
+  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+  z-index: 3;
+}
+.deck:hover .deck-thumb {
+  transform: rotate(0deg) translate(14px, -14px);
+  box-shadow: 0 28px 50px -22px rgba(87, 6, 140, 0.5);
+}
+.deck-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.deck-badge {
+  position: absolute;
+  top: -16px;
+  right: -8px;
+  z-index: 4;
+  background: #57068C;
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 9px 15px;
+  border-radius: 999px;
+  transform: rotate(3deg);
+  box-shadow: 0 10px 20px -12px rgba(87, 6, 140, 0.8);
+}
+.deck-dots {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  display: flex;
+  gap: 7px;
+  z-index: 5;
+}
+.deck-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.deck-dots .dot.is-on {
+  background: #FFFFFF;
+  transform: scale(1.25);
+}
+@media (max-width: 860px) {
+  .deck { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-main, .deck-thumb, .deck .slide { transition: none; }
+  .deck:hover .deck-main, .deck:hover .deck-thumb { transform: none; }
+}
+
+/* Dots stay visible on both the dark cover and the light team slide */
+.deck-dots .dot {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(26, 26, 26, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.deck-dots .dot.is-on {
+  background: #57068C;
+  box-shadow: 0 0 0 1px #FFFFFF, 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ---------- Résumé: buttons, page, and paper sheet ---------- */
+.resume-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn-solid,
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 22px; border-radius: 999px;
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; border: 1px solid var(--text);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, background .3s, color .3s, border-color .3s;
+}
+.btn-solid:hover,
+.btn-ghost:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+.btn-solid:active,
+.btn-ghost:active { transform: translate(0, 0); box-shadow: none; }
+.btn-solid { background: var(--text); color: #FFFFFF; }
+.btn-solid:hover { background: var(--accent); border-color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-solid:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.resume-page { padding-bottom: 0; }
+.resume-page .wrap { padding-top: 0; }
+
+.rs-meta {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-family: 'Archivo', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 22px 0 16px; border-bottom: 1px solid var(--text); margin-top: 28px;
+}
+.rs-meta-mid { color: var(--accent); font-weight: 600; }
+
+.resume-hero {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: 28px; padding: 56px 0 40px;
+}
+.resume-hero-text { max-width: 60ch; }
+.resume-eyebrow {
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 14px;
+}
+.resume-title {
+  font-family: var(--font-serif); font-size: clamp(3rem, 6vw, 4.4rem);
+  font-weight: 500; line-height: 1; margin: 0 0 22px; letter-spacing: -0.01em;
+}
+.resume-title em { color: var(--accent); }
+.resume-lede {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 1.14rem; line-height: 1.7; letter-spacing: 0.005em;
+  color: #3A3545; margin: 0; max-width: 460px;
+}
+.resume-hero .resume-actions { margin-top: 0; }
+
+.rs-sheet { margin: 0 auto; max-width: 780px; padding-bottom: 56px; cursor: zoom-in; }
+.rs-paper {
+  position: relative; background: #FFFFFF; border: 1px solid var(--text);
+  padding: 14px;
+  box-shadow: 14px 14px 0 -1px var(--surface), 14px 14px 0 0 var(--text);
+  transform-origin: 50% 0;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s cubic-bezier(.2,.7,.2,1);
+}
+.rs-sheet:hover .rs-paper,
+.rs-sheet:focus-within .rs-paper {
+  transform: translateY(-6px) scale(1.025);
+  box-shadow: 22px 22px 0 -1px var(--surface), 22px 22px 0 0 var(--text);
+}
+.rs-paper img { display: block; width: 100%; height: auto; }
+.rs-caption {
+  margin-top: 18px; text-align: center;
+  font-family: 'Archivo', system-ui, sans-serif; font-size: 0.66rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+}
+.resume-back { display: flex; justify-content: center; padding-bottom: 88px; margin: 0; }
+.back-btn .arr-l { display: inline-block; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.back-btn:hover .arr-l { transform: translateX(-4px); }
+
+/* Dark contact band, as on the reference page */
+.rs-cta { background: #1F1B24; color: #F4F1F8; padding: 88px 0 40px; }
+.rs-cta-eyebrow {
+  font-family: 'Archivo', system-ui, sans-serif; font-size: 0.66rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: #B9A6D6; margin: 0 0 16px;
+}
+.rs-cta-title {
+  font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.05; margin: 0 0 28px; color: #FFFFFF;
+}
+.rs-cta-title em { color: #C9B2EA; }
+.rs-cta-mail {
+  display: inline-block; font-family: var(--font-serif); font-style: italic; font-size: 1.3rem;
+  color: #FFFFFF; text-decoration: none; border-bottom: 1px solid #FFFFFF; padding-bottom: 4px;
+}
+.rs-cta-mail:hover { color: #C9B2EA; border-color: #C9B2EA; }
+.rs-cta-links { list-style: none; display: flex; flex-wrap: wrap; gap: 28px; padding: 0; margin: 40px 0 48px; }
+.rs-cta-links a {
+  font-family: 'Archivo', system-ui, sans-serif; font-size: 0.7rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: #D9D2E3; text-decoration: none;
+}
+.rs-cta-links a:hover { color: #FFFFFF; }
+.rs-cta-copy {
+  font-family: 'Archivo', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #8F8799; margin: 0; border-top: 1px solid #332D3D; padding-top: 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-solid, .btn-ghost, .rs-paper, .back-btn .arr-l { transition: none; }
+  .btn-solid:hover, .btn-ghost:hover, .rs-sheet:hover .rs-paper { transform: none; }
+}
+@media (max-width: 640px) {
+  .rs-sheet:hover .rs-paper { transform: translateY(-3px) scale(1.01); }
+  .rs-meta { font-size: 0.6rem; }
+  .rs-meta-mid { display: none; }
+  .rs-paper { box-shadow: 8px 8px 0 -1px var(--surface), 8px 8px 0 0 var(--text); }
+}
+
+/* Logos for WG and Holly: same visual size as the other experience logos */
+.exp-logo img.logo-tight { max-width: 120px; max-height: 56px; }
+
+/* "Currently here" sits beside the intern title, at the same size as the other small labels */
+.exp-body h3 .now-badge {
+  margin: 0 0 0 14px;
+  padding: 6px 12px;
+  vertical-align: middle;
+  position: relative; top: -1px;
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.exp-body h3 .now-badge .now-dot { width: 7px; height: 7px; }
+
+/* "Currently here" sits under the company logo, the same for every entry */
+.logo-row { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 22px; }
+.logo-row .exp-logo { margin-top: 0; }
+.badge-logo {
+  margin: 0;
+  padding: 6px 12px;
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.badge-logo .now-dot { width: 7px; height: 7px; }
+
+/* ---------- Category cards: quiet editorial version ---------- */
+#projects .stickers { gap: 24px; }
+#projects .sticker,
+#projects .sticker:hover,
+#projects .sticker.is-active,
+#projects .sticker.is-stamped {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E4DEEB !important;
+  border-radius: 2px !important;
+  padding: 28px 28px 26px !important;
+  transition: border-color .3s ease !important;
+  --rot: 0deg;
+}
+#projects .sticker:hover { border-color: #57068C !important; }
+#projects .sticker::before,
+#projects .sticker::after,
+#projects .sticker-open { display: none !important; content: none !important; }
+
+#projects .sticker-count {
+  font-family: 'Newsreader', Georgia, serif; font-style: italic;
+  font-size: .95rem; letter-spacing: 0; text-transform: none; color: #6B6478;
+}
+#projects .sticker h3 {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 500;
+  font-size: 1.55rem; line-height: 1.2; color: #1A1A1A; margin: 0;
+}
+#projects .sticker p {
+  font-family: 'Newsreader', Georgia, serif; font-size: 1.02rem;
+  line-height: 1.6; color: #3A3545; margin: 0;
+}
+#projects .sticker-list { border-top: 1px solid #E4DEEB; margin: 6px 0 4px; padding: 0; }
+#projects .sticker-list li { border-bottom: 1px solid #EEE8F5; }
+#projects .sticker-list a { font-family: 'Newsreader', Georgia, serif; font-size: 1rem; }
+#projects .sticker-list a::after { display: none; }
+#projects .sticker-list a:hover { padding-left: 6px; }
+#projects .sticker-note {
+  font-family: 'Newsreader', Georgia, serif; font-size: 1rem; font-style: normal;
+  color: #57068C; text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-thickness: 1px; margin-top: auto; padding-top: 16px;
+  translate: none;
+}
+#projects .sticker-note:hover { color: #1A1A1A; }
+
+/* ---------- Toolkit: quiet editorial lists ---------- */
+#toolkit .tk-grid { grid-template-columns: 1fr 1fr !important; gap: 56px !important; }
+#toolkit .tk-card {
+  background: transparent !important; border: 0 !important; border-top: 1px solid #1A1A1A !important;
+  border-radius: 0 !important; box-shadow: none !important; padding: 22px 0 0 !important;
+}
+#toolkit .tk-title {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 1.5rem;
+  line-height: 1.2; color: #1A1A1A; margin: 0 0 12px;
+}
+#toolkit .tk-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+#toolkit .tk-chip {
+  background: none !important; border: 0 !important; border-bottom: 1px solid #E4DEEB !important;
+  border-radius: 0 !important; padding: 9px 0 !important; margin: 0 !important;
+  font-family: 'Newsreader', Georgia, serif; font-size: 1rem; line-height: 1.4;
+  letter-spacing: 0; text-transform: none; color: #3A3545;
+}
+#toolkit .tk-langs {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px;
+  margin: 40px 0 0; padding-top: 18px; border-top: 1px solid #1A1A1A;
+  font-family: 'Newsreader', Georgia, serif; font-size: 1.02rem; color: #3A3545;
+}
+#toolkit .tk-langs span {
+  font-family: 'Archivo', system-ui, sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: #57068C;
+}
+@media (max-width: 640px) {
+  #toolkit .tk-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+  #toolkit .tk-chips { grid-template-columns: 1fr; }
+}
+
+/* ---------- Category descriptions: fade in on scroll, underline draws on hover ---------- */
+#projects .sticker .sticker-desc { position: relative; }
+#projects .sticker .sticker-desc::after {
+  content: ""; display: block; height: 1px; margin-top: 12px; background: #57068C;
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+#projects .sticker:hover .sticker-desc::after,
+#projects .sticker:focus-within .sticker-desc::after { transform: scaleX(1); }
+#projects .sticker-desc.reveal-ready { opacity: 0; transform: translateY(8px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+#projects .sticker-desc.reveal-ready.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  #projects .sticker .sticker-desc::after { transition: none; }
+  #projects .sticker-desc.reveal-ready { opacity: 1; transform: none; transition: none; }
+}
