@@ -282,7 +282,7 @@
 
         <div class="stickers">
           <div class="sticker" tabindex="0">
-            <span class="sticker-count">5 projects</span>
+            <span class="sticker-count">6 projects</span>
             <h3>Marketing analytics <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> SQL</h3>
             <p class="sticker-desc">Retention, funnels, and customer segmentation.</p>
             <ul class="sticker-list">
@@ -291,6 +291,7 @@
               <li><a href="#proj-ecommerce">E-commerce funnel analytics</a></li>
               <li><a href="#proj-rfm">RFM customer segmentation</a></li>
               <li><a href="#proj-basket">Market basket analysis</a></li>
+              <li><a href="#proj-lulu">Lululemon BOPIS analytics</a></li>
             </ul>
             <a class="sticker-note" href="#cat-analytics">View projects</a>
           </div>
@@ -545,6 +546,29 @@
               <div class="feature-story" hidden><ul class="story-list"><li>Cleaned 541K+ raw transactions down to 380 French baskets covering 1,541 products, removing cancellations, postage fees, and non-merchandise codes.</li><li>Mined association rules with the Apriori algorithm, keeping only pairs with lift of at least 2.0 and confidence of at least 60%.</li><li>The network graph separates the catalog into communities: partyware (paper cups, plates, napkins), retro alarm clocks, children's cutlery, and skull-themed tableware.</li><li>The lift heatmap shows strong co-purchase inside each community, such as lift of 12.57 for children's cutlery and 13.82 for skull tableware. Alarm clocks bought across colors still show lift above 7.2, which points to collectors building a set rather than swapping one color for another.</li><li>Recommendations: a "Picnic Essentials Kit" with a 10% to 12% bundle discount, tiered pricing on alarm clocks ("Buy 2, Get 15% Off"), a checkout cross-sell for cutlery, and co-locating associated products in adjacent warehouse aisles.</li></ul></div>
               <div class="p-tags"><span class="tag">Apriori</span><span class="tag">Association rules</span><span class="tag">Cross-selling</span><span class="tag">Network graph</span></div>
               <a class="feature-link" href="https://github.com/cc9404/market_basket_analysis_portfolio" target="_blank" rel="noopener">View GitHub repo →</a><a class="feature-link" href="https://drive.google.com/file/d/1Zt56Eftjq0VQY5L4dF3nB_j_MZArBa1B/view?usp=sharing" target="_blank" rel="noopener" style="display:block;width:max-content;margin-top:12px;">View slides →</a>
+            </div>
+          </article>
+          <article id="proj-lulu" class="feature feature-right reveal">
+            <div class="feature-media" aria-hidden="false">
+              <div class="deck" data-deck>
+                <div class="deck-badge">Project deck</div>
+                <div class="deck-main">
+                  <img class="slide is-active" src="assets/lululemon-cover.png?v=1" alt="Lululemon presentation cover slide" />
+                  <img class="slide" src="assets/lululemon-team.png?v=1" alt="Lululemon team slide" />
+                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span></div>
+                </div>
+                <div class="deck-thumb"><img src="assets/lululemon-team.png?v=1" alt="" /></div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p class="feature-kicker">Team project · Lululemon web analytics</p>
+              <h3>Lululemon BOPIS Analytics</h3>
+              <p class="feature-goal"><strong>Goal:</strong> find out why store pickup is underused and build the analytics to grow BOPIS orders by 15%.</p>
+              <ul class="feature-points"><li>Found that store pickup made up 57.5% of recorded orders, while the inventory-check rate sat at 10%, below the 15% target.</li><li>Built a 12-table relational database and ran SQL queries on channels, funnels, and campaigns. Email produced the most recorded conversions (13).</li></ul>
+              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
+              <div class="feature-story" hidden><ul class="story-list"><li>Customer journey map: shoppers move from awareness to pickup, and the main pain points are low BOPIS awareness, limited inventory visibility, and forgotten pickups.</li><li>Recommendations: show local inventory on key pages, send automated pickup reminders for the 14 orders still waiting, and expand personalized email.</li><li>Built a $253K three-month omnichannel campaign plan with a KPI framework and an executive dashboard showing $767,718 in total revenue.</li></ul></div>
+              <div class="p-tags"><span class="tag">SQL</span><span class="tag">Dashboards</span><span class="tag">Funnel analysis</span><span class="tag">Omnichannel</span></div>
+              <a class="feature-link" href="https://datastudio.google.com/s/ngzQcqkzz2w" target="_blank" rel="noopener">View the dashboard →</a>
             </div>
           </article>
         </div>
