@@ -1562,3 +1562,34 @@ html.is-loading { overflow: hidden; }
   translate: none;
 }
 #projects .sticker-note:hover { color: #1A1A1A; }
+
+/* ---------- Toolkit: quiet editorial lists ---------- */
+#toolkit .tk-grid { grid-template-columns: 1fr 1fr !important; gap: 56px !important; }
+#toolkit .tk-card {
+  background: transparent !important; border: 0 !important; border-top: 1px solid #1A1A1A !important;
+  border-radius: 0 !important; box-shadow: none !important; padding: 22px 0 0 !important;
+}
+#toolkit .tk-title {
+  font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 1.5rem;
+  line-height: 1.2; color: #1A1A1A; margin: 0 0 12px;
+}
+#toolkit .tk-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+#toolkit .tk-chip {
+  background: none !important; border: 0 !important; border-bottom: 1px solid #E4DEEB !important;
+  border-radius: 0 !important; padding: 9px 0 !important; margin: 0 !important;
+  font-family: 'Newsreader', Georgia, serif; font-size: 1rem; line-height: 1.4;
+  letter-spacing: 0; text-transform: none; color: #3A3545;
+}
+#toolkit .tk-langs {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px;
+  margin: 40px 0 0; padding-top: 18px; border-top: 1px solid #1A1A1A;
+  font-family: 'Newsreader', Georgia, serif; font-size: 1.02rem; color: #3A3545;
+}
+#toolkit .tk-langs span {
+  font-family: 'Archivo', system-ui, sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: #57068C;
+}
+@media (max-width: 640px) {
+  #toolkit .tk-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+  #toolkit .tk-chips { grid-template-columns: 1fr; }
+}
