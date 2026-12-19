@@ -281,3 +281,24 @@
     }
   });
 })();
+
+// Category descriptions: fade in as they scroll into view.
+(function () {
+  var items = document.querySelectorAll('.sticker-desc');
+  if (!items.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('reveal-ready', 'is-visible'); });
+    return;
+  }
+  items.forEach(function (el) { el.classList.add('reveal-ready'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  items.forEach(function (el) { io.observe(el); });
+})();
