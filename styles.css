@@ -1593,19 +1593,26 @@ html.is-loading { overflow: hidden; }
   #toolkit .tk-chips { grid-template-columns: 1fr; }
 }
 
-/* ---------- Category descriptions: fade in on scroll, underline draws on hover ---------- */
-#projects .sticker .sticker-desc { position: relative; }
+/* ---------- Category descriptions: hidden until the card is hovered or tapped ---------- */
+#projects .sticker .sticker-desc {
+  position: relative; max-height: 0; overflow: hidden; opacity: 0;
+  transform: translateY(6px); margin-top: 0; padding-bottom: 0;
+  transition: max-height .6s cubic-bezier(.2,.7,.2,1), opacity .5s ease .08s, transform .6s cubic-bezier(.2,.7,.2,1), margin-top .6s cubic-bezier(.2,.7,.2,1);
+}
 #projects .sticker .sticker-desc::after {
   content: ""; display: block; height: 1px; margin-top: 12px; background: #57068C;
   transform: scaleX(0); transform-origin: left center;
-  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1) .2s;
+}
+#projects .sticker:hover .sticker-desc,
+#projects .sticker:focus .sticker-desc,
+#projects .sticker:focus-within .sticker-desc {
+  max-height: 8em; opacity: 1; transform: none; margin-top: 10px;
 }
 #projects .sticker:hover .sticker-desc::after,
+#projects .sticker:focus .sticker-desc::after,
 #projects .sticker:focus-within .sticker-desc::after { transform: scaleX(1); }
-#projects .sticker-desc.reveal-ready { opacity: 0; transform: translateY(8px);
-  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-#projects .sticker-desc.reveal-ready.is-visible { opacity: 1; transform: none; }
+#projects .sticker:focus { outline: 2px solid #57068C; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
-  #projects .sticker .sticker-desc::after { transition: none; }
-  #projects .sticker-desc.reveal-ready { opacity: 1; transform: none; transition: none; }
+  #projects .sticker .sticker-desc, #projects .sticker .sticker-desc::after { transition: none; }
 }
