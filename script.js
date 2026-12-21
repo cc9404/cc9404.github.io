@@ -363,6 +363,7 @@
   rail.innerHTML = '<div class="rail-track"><div class="rail-fill"></div></div><ol class="rail-list"></ol>';
   document.body.appendChild(rail);
   var list = rail.querySelector('.rail-list');
+  list.style.position = 'relative';
   var fill = rail.querySelector('.rail-fill');
 
   items.forEach(function (it, i) {
@@ -379,10 +380,21 @@
   });
 
   var ticking = false;
+  function placeDots() {
+    var docH = document.documentElement.scrollHeight || 1;
+    items.forEach(function (it) {
+      var pct = Math.max(0, pageTop(it)) / docH * 100;
+      it.li.style.position = 'absolute';
+      it.li.style.left = '0';
+      it.li.style.top = pct + '%';
+      it.li.style.transform = 'translateY(-50%)';
+    });
+  }
+
   function update() {
     ticking = false;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var progress = max > 0 ? Math.min(1, window.pageYOffset / max) : 0;
+    var docH = document.documentElement.scrollHeight || 1;
+    var progress = Math.min(1, window.pageYOffset / docH);
     fill.style.height = (progress * 100) + '%';
 
     // the active item is the last section whose top has reached the middle of the screen
@@ -405,6 +417,8 @@
 
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
-  window.addEventListener('load', update);
+  placeDots();
+  window.addEventListener('load', function () { placeDots(); update(); });
+  window.addEventListener('resize', placeDots);
   update();
 })();
