@@ -320,7 +320,7 @@
     if (active) {
       status.textContent = label(active) + ': used in ' + hits + ' ' + (hits === 1 ? 'place' : 'places') + '.';
     } else {
-      status.textContent = 'Every skill is linked to the place I used it. Pick one to see where.';
+      status.textContent = 'Every skill is linked to the place I used it. Pick one to see where. Scroll sideways for more.';
     }
   }
 
