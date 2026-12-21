@@ -282,67 +282,50 @@
   });
 })();
 
-// Skills: evidence timeline. Pick a skill to light up the entries where I used it.
+// Skills: workbench. Click a tool to open its file.
 (function () {
-  var tl = document.getElementById('tl');
-  if (!tl) return;
-  var items = Array.prototype.slice.call(tl.querySelectorAll('.tl-item'));
-  var chips = Array.prototype.slice.call(document.querySelectorAll('#skills .tl-chip'));
-  var clear = document.querySelector('#skills .tl-clear');
-  var status = document.querySelector('#skills .tl-status');
-  var active = null;
+  var wb = document.querySelector('#skills .wb');
+  if (!wb) return;
+  var tools = Array.prototype.slice.call(wb.querySelectorAll('.wb-tool'));
+  var doc = document.querySelector('#skills .wb-doc');
+  var tab = doc.querySelector('.wb-doc-tab');
+  var nameEl = doc.querySelector('.wb-doc-skill');
+  var textEl = doc.querySelector('.wb-doc-text');
+  var linkEl = doc.querySelector('.wb-doc-link');
+  var open = null;
 
-  function has(item, key) { return item.getAttribute('data-skills').split(' ').indexOf(key) !== -1; }
-
-  function label(key) {
-    var c = document.querySelector('#skills .tl-chip[data-key="' + key + '"]');
-    return c ? c.firstChild.textContent.trim() : key;
+  function resetDoc() {
+    open = null;
+    tools.forEach(function (t) { t.classList.remove('is-on'); t.setAttribute('aria-pressed', 'false'); });
+    doc.classList.remove('is-in');
+    void doc.offsetWidth;
+    tab.textContent = 'File';
+    nameEl.textContent = 'Start here';
+    textEl.textContent = 'Pick a tool on the bench to open its file. Each file shows where I used that skill.';
+    linkEl.hidden = true;
+    doc.classList.add('is-in');
   }
 
-  function apply() {
-    var hits = 0;
-    items.forEach(function (it) {
-      var match = active ? has(it, active) : false;
-      it.classList.toggle('is-hit', match);
-      it.classList.toggle('is-dim', !!active && !match);
-      it.querySelectorAll('.tl-tag').forEach(function (t, i) {
-        var key = it.getAttribute('data-skills').split(' ')[i];
-        t.classList.toggle('is-match', key === active);
-      });
-      if (match) hits++;
-    });
-    chips.forEach(function (c) {
-      var on = c.getAttribute('data-key') === active;
-      c.classList.toggle('is-on', on);
-      c.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    clear.hidden = !active;
-    if (active) {
-      status.textContent = label(active) + ': used in ' + hits + ' ' + (hits === 1 ? 'place' : 'places') + '.';
-    } else {
-      status.textContent = 'Every skill is linked to the place I used it. Pick one to see where. Scroll sideways for more.';
-    }
+  function showDoc(btn) {
+    if (open === btn) { resetDoc(); return; }
+    tools.forEach(function (t) { t.classList.remove('is-on'); t.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('is-on');
+    btn.setAttribute('aria-pressed', 'true');
+    open = btn;
+    var group = btn.closest('.wb-tray').getAttribute('data-group');
+    doc.classList.remove('is-in');
+    void doc.offsetWidth;
+    tab.textContent = 'File · ' + group;
+    nameEl.textContent = btn.getAttribute('data-title');
+    textEl.textContent = btn.getAttribute('data-text');
+    var href = btn.getAttribute('data-href');
+    if (href) { linkEl.setAttribute('href', href); linkEl.hidden = false; } else { linkEl.hidden = true; }
+    doc.classList.add('is-in');
   }
 
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () {
-      var key = c.getAttribute('data-key');
-      active = (active === key) ? null : key;
-      apply();
-    });
+  tools.forEach(function (t) {
+    t.setAttribute('aria-pressed', 'false');
+    t.addEventListener('click', function () { showDoc(t); });
   });
-  clear.addEventListener('click', function () { active = null; apply(); });
-
-  // hovering an entry highlights its skills in the filter bar
-  items.forEach(function (it) {
-    it.addEventListener('mouseenter', function () {
-      var keys = it.getAttribute('data-skills').split(' ');
-      chips.forEach(function (c) { c.classList.toggle('is-related', keys.indexOf(c.getAttribute('data-key')) !== -1); });
-    });
-    it.addEventListener('mouseleave', function () {
-      chips.forEach(function (c) { c.classList.remove('is-related'); });
-    });
-  });
-
-  apply();
+  resetDoc();
 })();

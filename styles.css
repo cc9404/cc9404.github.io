@@ -1620,55 +1620,54 @@ html.is-loading { overflow: hidden; }
 /* Category titles always reserve two lines, so the lists line up across the three cards */
 #projects .sticker h3 { min-height: 2.4em; }
 
-/* ---------- Skills: evidence timeline (horizontal, scrolls sideways) ---------- */
-#skills .tl-filter { margin: 24px 0 6px; display: flex; flex-direction: column; gap: 12px; }
-#skills .tl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
-#skills .tl-group-label { font-family: 'Archivo', system-ui, sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6B6478; width: 92px; flex: 0 0 92px; }
-#skills .tl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-#skills .tl-chip {
-  font-family: 'Newsreader', Georgia, serif; font-size: .98rem; color: #3A3545; background: #FFFFFF;
-  border: 1px solid #DCD5E6; border-radius: 999px; padding: 6px 13px; cursor: pointer;
-  transition: background .3s, color .3s, border-color .3s, transform .3s, box-shadow .3s;
+/* ---------- Skills: workbench ---------- */
+#skills .wb {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 26px;
+  background-color: #EAE5F0;
+  background-image: linear-gradient(rgba(87,6,140,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(87,6,140,.06) 1px, transparent 1px);
+  background-size: 24px 24px; border: 1px solid #DCD5E6;
 }
-#skills .tl-chip:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 #1A1A1A; border-color: #1A1A1A; }
-#skills .tl-chip.is-on { background: #57068C; border-color: #57068C; color: #FFFFFF; }
-#skills .tl-chip.is-related { border-color: #57068C; color: #57068C; }
-#skills .tl-count { font-family: 'Archivo', system-ui, sans-serif; font-size: .6rem; opacity: .7; margin-left: 2px; }
-#skills .tl-clear { font-family: 'Archivo', system-ui, sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; background: none; border: 0; color: #57068C; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0; align-self: flex-start; }
-#skills .tl-clear[hidden] { display: none; }
-#skills .tl-status { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 1rem; color: #57068C; margin: 10px 0 14px; min-height: 1.5em; }
-
-#skills .tl {
-  list-style: none; margin: 0; padding: 40px 4px 20px; position: relative;
-  display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+#skills .wb-tray { background: #FFFFFF; border: 1px solid #CFC6DD; border-radius: 2px; padding: 16px; box-shadow: inset 0 -6px 0 #E4DEEB; }
+#skills .wb-tray-head {
+  display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; margin-bottom: 12px;
+  border-bottom: 1px dashed #CFC6DD; font-family: 'Archivo', system-ui, sans-serif; font-size: .64rem; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: #1A1A1A;
 }
-#skills .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 47px; height: 1px; background: #D9D0E8; }
-#skills .tl-item { position: relative; flex: 0 0 280px; scroll-snap-align: start; transition: opacity .45s ease; }
-#skills .tl-item::before {
-  content: ""; position: absolute; left: 0; top: -1px; width: 15px; height: 15px; border-radius: 50%;
-  background: #F5F3F9; border: 1px solid #57068C; transition: background .3s, transform .3s;
+#skills .wb-n { color: #6B6478; font-weight: 500; }
+#skills .wb-items { display: flex; flex-direction: column; gap: 10px; }
+#skills .wb-tool {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  background: #FFFFFF; border: 1px solid #1A1A1A; padding: 10px 14px; cursor: pointer;
+  font-family: 'Newsreader', Georgia, serif; font-size: 1.02rem; color: #1A1A1A;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, background .3s, color .3s, border-color .3s;
 }
-#skills .tl-date { position: absolute; left: 0; top: -30px; margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B6478; white-space: nowrap; }
-#skills .tl-card { margin-top: 28px; background: #FFFFFF; border: 1px solid #E4DEEB; border-radius: 2px; padding: 18px 20px; height: calc(100% - 28px); box-sizing: border-box; transition: border-color .3s, box-shadow .3s, transform .3s; }
-#skills .tl-title { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 1.2rem; line-height: 1.25; color: #1A1A1A; margin: 0; }
-#skills .tl-role { font-family: 'Archivo', system-ui, sans-serif; font-size: .6rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; margin: 6px 0 8px; }
-#skills .tl-ev { font-family: 'Newsreader', Georgia, serif; font-size: .98rem; line-height: 1.55; color: #3A3545; margin: 0 0 10px; }
-#skills .tl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-#skills .tl-tag { font-family: 'Archivo', system-ui, sans-serif; font-size: .56rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #3A3545; border: 1px solid #DCD5E6; border-radius: 999px; padding: 3px 9px; transition: background .3s, color .3s, border-color .3s; }
-#skills .tl-tag.is-match { background: #57068C; border-color: #57068C; color: #FFFFFF; }
-#skills .tl-link { font-family: 'Archivo', system-ui, sans-serif; font-size: .6rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; text-decoration: underline; text-underline-offset: 4px; }
+#skills .wb-hole { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #1A1A1A; flex: 0 0 10px; background: #EAE5F0; transition: background .3s, border-color .3s; }
+#skills .wb-tool:hover { transform: translate(-2px, -3px); box-shadow: 4px 5px 0 #57068C; border-color: #57068C; }
+#skills .wb-tool.is-on { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+#skills .wb-tool.is-on .wb-hole { background: #FFFFFF; border-color: #FFFFFF; }
+#skills .wb-tool:focus-visible { outline: 2px solid #57068C; outline-offset: 4px; }
 
-#skills .tl-item.is-hit .tl-card { border-color: #57068C; box-shadow: 4px 4px 0 #1A1A1A; }
-#skills .tl-item.is-hit::before { background: #57068C; transform: scale(1.15); }
-#skills .tl-item.is-dim { opacity: .3; }
-#skills .tl-item:hover .tl-card { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #57068C; border-color: #57068C; }
+#skills .wb-doc {
+  position: relative; margin: 34px 0 0; max-width: 680px; padding: 26px 28px; background: #FFFFFF; border: 1px solid #DCD5E6;
+  opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+}
+#skills .wb-doc.is-in { opacity: 1; transform: none; }
+#skills .wb-doc-tab {
+  position: absolute; top: -24px; left: -1px; background: #57068C; color: #FFFFFF; padding: 5px 14px;
+  font-family: 'Archivo', system-ui, sans-serif; font-size: .6rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+#skills .wb-doc-skill { font-family: 'Archivo', system-ui, sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #57068C; margin: 0 0 10px; }
+#skills .wb-doc-text { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; line-height: 1.6; color: #1A1A1A; margin: 0 0 14px; }
+#skills .wb-doc-link { font-family: 'Archivo', system-ui, sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; text-decoration: underline; text-underline-offset: 4px; }
+#skills .wb-doc-link[hidden] { display: none; }
 
+@media (max-width: 900px) { #skills .wb { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
-  #skills .tl-group { gap: 6px; }
-  #skills .tl-group-label { width: 100%; flex: 0 0 auto; }
-  #skills .tl-item { flex-basis: 250px; }
+  #skills .wb { padding: 16px; gap: 16px; }
+  #skills .wb-doc { padding: 20px; }
+  #skills .wb-doc-text { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #skills .tl-item, #skills .tl-chip, #skills .tl-card, #skills .tl-tag, #skills .tl-item::before { transition: none; }
-  #skills .tl-item:hover .tl-card, #skills .tl-chip:hover { transform: none; }
+  #skills .wb-tool, #skills .wb-doc, #skills .wb-hole { transition: none; }
+  #skills .wb-tool:hover { transform: none; }
 }
