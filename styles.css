@@ -1619,3 +1619,48 @@ html.is-loading { overflow: hidden; }
 
 /* Category titles always reserve two lines, so the lists line up across the three cards */
 #projects .sticker h3 { min-height: 2.4em; }
+
+/* ---------- Skills: interactive, click to see the evidence ---------- */
+#skills .sk-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 22px; }
+#skills .sk-tab {
+  font-family: 'Archivo', system-ui, sans-serif; font-size: .7rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--text);
+  background: transparent; border: 1px solid var(--text); border-radius: 999px;
+  padding: 11px 20px; cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s, transform .3s, box-shadow .3s;
+}
+#skills .sk-tab:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); border-color: var(--accent); color: var(--accent); }
+#skills .sk-tab.is-on { background: var(--text); color: #FFFFFF; }
+#skills .sk-tab.is-on:hover { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+#skills .sk-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+#skills .sk-chip {
+  font-family: 'Newsreader', Georgia, serif; font-size: 1.1rem; color: #3A3545;
+  background: #FFFFFF; border: 1px solid #DCD5E6; border-radius: 999px;
+  padding: 10px 20px; cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s, transform .3s, box-shadow .3s;
+}
+#skills .sk-chip:hover { transform: translate(-2px, -3px); box-shadow: 4px 5px 0 #1A1A1A; background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+#skills .sk-chip.is-on { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+#skills .sk-chip:focus-visible, #skills .sk-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+#skills .sk-evidence {
+  margin-top: 34px; padding: 26px 28px; background: #FFFFFF; border: 1px solid #E4DEEB; border-left: 3px solid #57068C;
+  opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+}
+#skills .sk-evidence.is-in { opacity: 1; transform: none; }
+#skills .sk-ev-skill {
+  font-family: 'Archivo', system-ui, sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: #57068C; margin: 0 0 10px;
+}
+#skills .sk-ev-text { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; line-height: 1.6; color: #1A1A1A; margin: 0 0 14px; max-width: 62ch; }
+#skills .sk-ev-link { font-family: 'Archivo', system-ui, sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; text-decoration: underline; text-underline-offset: 4px; }
+#skills .sk-ev-link[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #skills .sk-tab, #skills .sk-chip, #skills .sk-evidence { transition: none; }
+  #skills .sk-tab:hover, #skills .sk-chip:hover { transform: none; }
+}
+@media (max-width: 640px) {
+  #skills .sk-evidence { padding: 20px; }
+  #skills .sk-ev-text { font-size: 1.05rem; }
+}

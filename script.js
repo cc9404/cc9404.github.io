@@ -281,3 +281,44 @@
     }
   });
 })();
+
+// Skills: switch categories, and show the evidence for the chosen skill.
+(function () {
+  var sec = document.getElementById('skills');
+  if (!sec) return;
+  var tabs = sec.querySelectorAll('.sk-tab');
+  var panels = sec.querySelectorAll('.sk-panel');
+  var ev = sec.querySelector('.sk-evidence');
+  var evSkill = ev.querySelector('.sk-ev-skill');
+  var evText = ev.querySelector('.sk-ev-text');
+  var evLink = ev.querySelector('.sk-ev-link');
+
+  function pick(chip) {
+    sec.querySelectorAll('.sk-chip').forEach(function (c) { c.classList.remove('is-on'); c.setAttribute('aria-pressed', 'false'); });
+    chip.classList.add('is-on');
+    chip.setAttribute('aria-pressed', 'true');
+    ev.classList.remove('is-in');
+    void ev.offsetWidth;
+    evSkill.textContent = chip.getAttribute('data-title');
+    evText.textContent = chip.getAttribute('data-text');
+    var href = chip.getAttribute('data-href');
+    if (href) { evLink.setAttribute('href', href); evLink.hidden = false; }
+    else { evLink.hidden = true; }
+    ev.classList.add('is-in');
+  }
+
+  function setTab(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === id;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== id; });
+    var first = sec.querySelector('.sk-panel[data-panel="' + id + '"] .sk-chip');
+    if (first) pick(first);
+  }
+
+  tabs.forEach(function (t) { t.addEventListener('click', function () { setTab(t.getAttribute('data-tab')); }); });
+  sec.querySelectorAll('.sk-chip').forEach(function (c) { c.addEventListener('click', function () { pick(c); }); });
+  setTab(tabs[0].getAttribute('data-tab'));
+})();
