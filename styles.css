@@ -1620,47 +1620,54 @@ html.is-loading { overflow: hidden; }
 /* Category titles always reserve two lines, so the lists line up across the three cards */
 #projects .sticker h3 { min-height: 2.4em; }
 
-/* ---------- Skills: interactive, click to see the evidence ---------- */
-#skills .sk-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 22px; }
-#skills .sk-tab {
-  font-family: 'Archivo', system-ui, sans-serif; font-size: .7rem; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--text);
-  background: transparent; border: 1px solid var(--text); border-radius: 999px;
-  padding: 11px 20px; cursor: pointer;
-  transition: background .3s, color .3s, border-color .3s, transform .3s, box-shadow .3s;
-}
-#skills .sk-tab:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); border-color: var(--accent); color: var(--accent); }
-#skills .sk-tab.is-on { background: var(--text); color: #FFFFFF; }
-#skills .sk-tab.is-on:hover { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+/* ---------- Skills: radial map, categories fan out from the centre ---------- */
+#skills .rd { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1 / 1; margin: 24px auto 0; }
+#skills .rd-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#skills .rd-lines line { stroke: #C9BEDD; stroke-width: .35; vector-effect: non-scaling-stroke; transition: stroke .4s ease, opacity .4s ease; }
+#skills .rd-lines line.is-hot { stroke: #57068C; stroke-width: 1; }
 
-#skills .sk-chips { display: flex; flex-wrap: wrap; gap: 12px; }
-#skills .sk-chip {
-  font-family: 'Newsreader', Georgia, serif; font-size: 1.1rem; color: #3A3545;
-  background: #FFFFFF; border: 1px solid #DCD5E6; border-radius: 999px;
-  padding: 10px 20px; cursor: pointer;
-  transition: background .3s, color .3s, border-color .3s, transform .3s, box-shadow .3s;
+#skills .rd-hub, #skills .rd-cat, #skills .rd-skill {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  transition: left .7s cubic-bezier(.2,.7,.2,1), top .7s cubic-bezier(.2,.7,.2,1), opacity .45s ease, background .3s, color .3s, border-color .3s, box-shadow .3s, transform .3s;
+  cursor: pointer; font: inherit; white-space: nowrap;
 }
-#skills .sk-chip:hover { transform: translate(-2px, -3px); box-shadow: 4px 5px 0 #1A1A1A; background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
-#skills .sk-chip.is-on { background: #57068C; border-color: #57068C; color: #FFFFFF; }
-#skills .sk-chip:focus-visible, #skills .sk-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+#skills .rd-hub {
+  width: 124px; height: 124px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; border: 0;
+  font-family: 'Newsreader', Georgia, serif; font-size: 1.6rem; font-style: italic; z-index: 3;
+}
+#skills .rd-hub:hover { background: #57068C; transform: translate(-50%, -50%) scale(1.04); }
+#skills .rd-cat {
+  z-index: 2; padding: 12px 22px; border-radius: 999px; background: #FFFFFF; color: #1A1A1A; border: 1px solid #1A1A1A;
+  font-family: 'Archivo', system-ui, sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+}
+#skills .rd-cat:hover { transform: translate(-50%, -50%) translate(-2px, -3px); box-shadow: 4px 5px 0 #1A1A1A; }
+#skills .rd-cat.is-on { background: #57068C; border-color: #57068C; color: #FFFFFF; }
+#skills .rd.has-active .rd-cat:not(.is-on) { opacity: .45; }
+#skills .rd-skill {
+  z-index: 1; padding: 9px 16px; border-radius: 999px; background: #FFFFFF; color: #3A3545; border: 1px solid #DCD5E6;
+  font-family: 'Newsreader', Georgia, serif; font-size: 1rem; opacity: 0; pointer-events: none;
+}
+#skills .rd-skill.is-out { opacity: 1; pointer-events: auto; }
+#skills .rd-skill.is-out:hover, #skills .rd-skill.is-out.is-on { background: #57068C; border-color: #57068C; color: #FFFFFF; transform: translate(-50%, -50%) translate(-2px, -3px); box-shadow: 4px 5px 0 #1A1A1A; }
+#skills .rd-hub:focus-visible, #skills .rd-cat:focus-visible, #skills .rd-skill:focus-visible { outline: 2px solid #57068C; outline-offset: 4px; }
 
-#skills .sk-evidence {
-  margin-top: 34px; padding: 26px 28px; background: #FFFFFF; border: 1px solid #E4DEEB; border-left: 3px solid #57068C;
+#skills .rd-evidence {
+  margin: 28px auto 0; max-width: 640px; padding: 24px 28px; background: #FFFFFF; border: 1px solid #E4DEEB; border-left: 3px solid #57068C;
   opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1);
 }
-#skills .sk-evidence.is-in { opacity: 1; transform: none; }
-#skills .sk-ev-skill {
-  font-family: 'Archivo', system-ui, sans-serif; font-size: .68rem; font-weight: 600;
-  letter-spacing: .16em; text-transform: uppercase; color: #57068C; margin: 0 0 10px;
-}
-#skills .sk-ev-text { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; line-height: 1.6; color: #1A1A1A; margin: 0 0 14px; max-width: 62ch; }
-#skills .sk-ev-link { font-family: 'Archivo', system-ui, sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; text-decoration: underline; text-underline-offset: 4px; }
-#skills .sk-ev-link[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  #skills .sk-tab, #skills .sk-chip, #skills .sk-evidence { transition: none; }
-  #skills .sk-tab:hover, #skills .sk-chip:hover { transform: none; }
-}
+#skills .rd-evidence.is-in { opacity: 1; transform: none; }
+#skills .rd-ev-skill { font-family: 'Archivo', system-ui, sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #57068C; margin: 0 0 10px; }
+#skills .rd-ev-text { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; line-height: 1.6; color: #1A1A1A; margin: 0 0 14px; }
+#skills .rd-ev-link { font-family: 'Archivo', system-ui, sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; text-decoration: underline; text-underline-offset: 4px; }
+#skills .rd-ev-link[hidden] { display: none; }
+
 @media (max-width: 640px) {
-  #skills .sk-evidence { padding: 20px; }
-  #skills .sk-ev-text { font-size: 1.05rem; }
+  #skills .rd-hub { width: 92px; height: 92px; font-size: 1.2rem; }
+  #skills .rd-cat { padding: 9px 13px; font-size: .6rem; }
+  #skills .rd-skill { padding: 6px 10px; font-size: .8rem; }
+  #skills .rd-evidence { padding: 20px; }
+  #skills .rd-ev-text { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #skills .rd-hub, #skills .rd-cat, #skills .rd-skill, #skills .rd-evidence, #skills .rd-lines line { transition: none; }
 }

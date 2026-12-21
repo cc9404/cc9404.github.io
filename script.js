@@ -282,43 +282,103 @@
   });
 })();
 
-// Skills: switch categories, and show the evidence for the chosen skill.
+// Skills: radial map. Categories fan out from the centre, skills fan out from a category.
 (function () {
-  var sec = document.getElementById('skills');
-  if (!sec) return;
-  var tabs = sec.querySelectorAll('.sk-tab');
-  var panels = sec.querySelectorAll('.sk-panel');
-  var ev = sec.querySelector('.sk-evidence');
-  var evSkill = ev.querySelector('.sk-ev-skill');
-  var evText = ev.querySelector('.sk-ev-text');
-  var evLink = ev.querySelector('.sk-ev-link');
+  var root = document.getElementById('rd');
+  if (!root) return;
+  var hub = root.querySelector('.rd-hub');
+  var cats = Array.prototype.slice.call(root.querySelectorAll('.rd-cat'));
+  var skills = Array.prototype.slice.call(root.querySelectorAll('.rd-skill'));
+  var svg = root.querySelector('.rd-lines');
+  var ev = document.querySelector('.rd-evidence');
+  var evSkill = ev.querySelector('.rd-ev-skill');
+  var evText = ev.querySelector('.rd-ev-text');
+  var evLink = ev.querySelector('.rd-ev-link');
+  var CAT_ANGLES = [-90, 30, 150];
+  var active = null;
+  var NS = 'http://www.w3.org/2000/svg';
 
-  function pick(chip) {
-    sec.querySelectorAll('.sk-chip').forEach(function (c) { c.classList.remove('is-on'); c.setAttribute('aria-pressed', 'false'); });
-    chip.classList.add('is-on');
-    chip.setAttribute('aria-pressed', 'true');
+  function pt(deg, r) {
+    var a = deg * Math.PI / 180;
+    return { x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) };
+  }
+  function place(el, p) { el.style.left = p.x + '%'; el.style.top = p.y + '%'; }
+  function line(p, cls) {
+    var l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', 50); l.setAttribute('y1', 50);
+    l.setAttribute('x2', p.x); l.setAttribute('y2', p.y);
+    if (cls) l.setAttribute('class', cls);
+    svg.appendChild(l);
+  }
+
+  function layout() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    cats.forEach(function (c, i) {
+      var p = pt(CAT_ANGLES[i], 26);
+      place(c, p);
+      line(p, active === i ? 'is-hot' : '');
+      c.classList.toggle('is-on', active === i);
+      c.setAttribute('aria-expanded', active === i ? 'true' : 'false');
+    });
+    skills.forEach(function (s) {
+      var ci = +s.getAttribute('data-cat'), k = +s.getAttribute('data-k'), n = +s.getAttribute('data-n');
+      if (active === ci) {
+        var off = (k - (n - 1) / 2) * 18;
+        var r = (k % 2 === 0) ? 42 : 50;
+        var p = pt(CAT_ANGLES[ci] + off, r);
+        place(s, p);
+        s.classList.add('is-out');
+        s.tabIndex = 0;
+        line(p, 'is-hot');
+      } else {
+        place(s, { x: 50, y: 50 });
+        s.classList.remove('is-out', 'is-on');
+        s.tabIndex = -1;
+      }
+    });
+    root.classList.toggle('has-active', active !== null);
+  }
+
+  function showEvidence(node) {
+    skills.forEach(function (s) { s.classList.remove('is-on'); });
+    node.classList.add('is-on');
     ev.classList.remove('is-in');
     void ev.offsetWidth;
-    evSkill.textContent = chip.getAttribute('data-title');
-    evText.textContent = chip.getAttribute('data-text');
-    var href = chip.getAttribute('data-href');
-    if (href) { evLink.setAttribute('href', href); evLink.hidden = false; }
-    else { evLink.hidden = true; }
+    evSkill.textContent = node.getAttribute('data-title');
+    evText.textContent = node.getAttribute('data-text');
+    var href = node.getAttribute('data-href');
+    if (href) { evLink.setAttribute('href', href); evLink.hidden = false; } else { evLink.hidden = true; }
     ev.classList.add('is-in');
   }
 
-  function setTab(id) {
-    tabs.forEach(function (t) {
-      var on = t.getAttribute('data-tab') === id;
-      t.classList.toggle('is-on', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== id; });
-    var first = sec.querySelector('.sk-panel[data-panel="' + id + '"] .sk-chip');
-    if (first) pick(first);
+  function resetEvidence() {
+    skills.forEach(function (s) { s.classList.remove('is-on'); });
+    ev.classList.remove('is-in');
+    void ev.offsetWidth;
+    evSkill.textContent = 'Start here';
+    evText.textContent = 'Click a category in the diagram to see its skills. Then click a skill to see where I used it.';
+    evLink.hidden = true;
+    ev.classList.add('is-in');
   }
 
-  tabs.forEach(function (t) { t.addEventListener('click', function () { setTab(t.getAttribute('data-tab')); }); });
-  sec.querySelectorAll('.sk-chip').forEach(function (c) { c.addEventListener('click', function () { pick(c); }); });
-  setTab(tabs[0].getAttribute('data-tab'));
+  cats.forEach(function (c, i) {
+    c.addEventListener('click', function () {
+      active = (active === i) ? null : i;
+      if (active === null) resetEvidence();
+      layout();
+    });
+  });
+  skills.forEach(function (s) {
+    s.addEventListener('click', function () { if (s.classList.contains('is-out')) showEvidence(s); });
+  });
+  hub.addEventListener('click', function () {
+    active = null;
+    resetEvidence();
+    layout();
+  });
+
+  var t = null;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 120); });
+  layout();
+  resetEvidence();
 })();
