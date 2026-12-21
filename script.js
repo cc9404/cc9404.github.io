@@ -350,8 +350,12 @@
   // keep only the sections that exist, in the order they appear on the page
   var items = WANT.map(function (w) {
     var el = w.id === 'top' ? document.body : document.getElementById(w.id);
-    return el ? { label: w.label, el: el, top: 0 } : null;
+    return el ? { label: w.label, el: el } : null;
   }).filter(Boolean);
+  function pageTop(it) {
+    return it.label === 'Home' ? -1 : it.el.getBoundingClientRect().top + window.pageYOffset;
+  }
+  items.sort(function (a, b) { return pageTop(a) - pageTop(b); });
 
   var rail = document.createElement('nav');
   rail.className = 'rail';
@@ -384,10 +388,14 @@
     // the active item is the last section whose top has reached the middle of the screen
     var line = window.pageYOffset + window.innerHeight * 0.4;
     var active = 0;
+    var best = -Infinity;
     items.forEach(function (it, i) {
-      var top = it.label === 'Home' ? 0 : it.el.getBoundingClientRect().top + window.pageYOffset;
-      if (top <= line) active = i;
+      var top = pageTop(it);
+      if (top <= line && top > best) { best = top; active = i; }
     });
+    // at the very bottom the last section can never reach the reading line, so it takes over
+    var atBottom = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4;
+    if (atBottom) active = items.length - 1;
     items.forEach(function (it, i) {
       it.li.classList.toggle('is-active', i === active);
       it.li.querySelector('button').setAttribute('aria-current', i === active ? 'true' : 'false');

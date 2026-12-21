@@ -1698,7 +1698,7 @@ html.is-loading { overflow: hidden; }
 }
 .rail-list li:hover .rail-label { opacity: 1; transform: none; }
 /* the current section's name shows beside its dot on wide screens only, so it never covers content */
-@media (min-width: 1400px) {
+@media (min-width: 1280px) {
   .rail-list li.is-active .rail-label { opacity: 1; transform: none; }
 }
 @media (max-width: 1100px) { .rail { display: none; } }
