@@ -282,50 +282,52 @@
   });
 })();
 
-// Skills: workbench. Click a tool to open its file.
+// Skills: flip cards. Each category is a stack; tap the top card to flip it, or move to the next card.
 (function () {
-  var wb = document.querySelector('#skills .wb');
-  if (!wb) return;
-  var tools = Array.prototype.slice.call(wb.querySelectorAll('.wb-tool'));
-  var doc = document.querySelector('#skills .wb-doc');
-  var tab = doc.querySelector('.wb-doc-tab');
-  var nameEl = doc.querySelector('.wb-doc-skill');
-  var textEl = doc.querySelector('.wb-doc-text');
-  var linkEl = doc.querySelector('.wb-doc-link');
-  var open = null;
+  var cols = document.querySelectorAll('#skills .fc-col');
+  cols.forEach(function (col) {
+    var stack = col.querySelector('.fc-stack');
+    var order = Array.prototype.slice.call(stack.querySelectorAll('.fc-card'));
+    var counter = col.querySelector('.fc-count');
+    var nextBtn = col.querySelector('.fc-next');
+    var seen = 0;
 
-  function resetDoc() {
-    open = null;
-    tools.forEach(function (t) { t.classList.remove('is-on'); t.setAttribute('aria-pressed', 'false'); });
-    doc.classList.remove('is-in');
-    void doc.offsetWidth;
-    tab.textContent = 'File';
-    nameEl.textContent = 'Start here';
-    textEl.textContent = 'Pick a tool on the bench to open its file. Each file shows where I used that skill.';
-    linkEl.hidden = true;
-    doc.classList.add('is-in');
-  }
+    function layout() {
+      order.forEach(function (card, i) {
+        card.style.zIndex = order.length - i;
+        card.style.setProperty('--i', i);
+        card.classList.toggle('is-top', i === 0);
+        card.setAttribute('tabindex', i === 0 ? '0' : '-1');
+      });
+      counter.textContent = ((seen % order.length) + 1) + ' / ' + order.length;
+    }
 
-  function showDoc(btn) {
-    if (open === btn) { resetDoc(); return; }
-    tools.forEach(function (t) { t.classList.remove('is-on'); t.setAttribute('aria-pressed', 'false'); });
-    btn.classList.add('is-on');
-    btn.setAttribute('aria-pressed', 'true');
-    open = btn;
-    var group = btn.closest('.wb-tray').getAttribute('data-group');
-    doc.classList.remove('is-in');
-    void doc.offsetWidth;
-    tab.textContent = 'File · ' + group;
-    nameEl.textContent = btn.getAttribute('data-title');
-    textEl.textContent = btn.getAttribute('data-text');
-    var href = btn.getAttribute('data-href');
-    if (href) { linkEl.setAttribute('href', href); linkEl.hidden = false; } else { linkEl.hidden = true; }
-    doc.classList.add('is-in');
-  }
+    function flipTop() {
+      var top = order[0];
+      var on = !top.classList.contains('is-flipped');
+      top.classList.toggle('is-flipped', on);
+      top.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
 
-  tools.forEach(function (t) {
-    t.setAttribute('aria-pressed', 'false');
-    t.addEventListener('click', function () { showDoc(t); });
+    order.forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) { e.stopPropagation(); return; }
+        if (card === order[0]) flipTop();
+      });
+      card.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && card === order[0]) { e.preventDefault(); flipTop(); }
+      });
+    });
+
+    nextBtn.addEventListener('click', function () {
+      var top = order.shift();
+      top.classList.remove('is-flipped');
+      top.setAttribute('aria-pressed', 'false');
+      order.push(top);
+      seen++;
+      layout();
+    });
+
+    layout();
   });
-  resetDoc();
 })();

@@ -1620,54 +1620,57 @@ html.is-loading { overflow: hidden; }
 /* Category titles always reserve two lines, so the lists line up across the three cards */
 #projects .sticker h3 { min-height: 2.4em; }
 
-/* ---------- Skills: workbench ---------- */
-#skills .wb {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 26px;
-  background-color: #EAE5F0;
-  background-image: linear-gradient(rgba(87,6,140,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(87,6,140,.06) 1px, transparent 1px);
-  background-size: 24px 24px; border: 1px solid #DCD5E6;
-}
-#skills .wb-tray { background: #FFFFFF; border: 1px solid #CFC6DD; border-radius: 2px; padding: 16px; box-shadow: inset 0 -6px 0 #E4DEEB; }
-#skills .wb-tray-head {
-  display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; margin-bottom: 12px;
-  border-bottom: 1px dashed #CFC6DD; font-family: 'Archivo', system-ui, sans-serif; font-size: .64rem; font-weight: 600;
+/* ---------- Skills: flip cards ---------- */
+#skills .fc-deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+#skills .fc-col { display: flex; flex-direction: column; min-width: 0; }
+#skills .fc-head {
+  display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; margin-bottom: 18px;
+  border-bottom: 1px solid #1A1A1A; font-family: 'Archivo', system-ui, sans-serif; font-size: .64rem; font-weight: 600;
   letter-spacing: .16em; text-transform: uppercase; color: #1A1A1A;
 }
-#skills .wb-n { color: #6B6478; font-weight: 500; }
-#skills .wb-items { display: flex; flex-direction: column; gap: 10px; }
-#skills .wb-tool {
-  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-  background: #FFFFFF; border: 1px solid #1A1A1A; padding: 10px 14px; cursor: pointer;
-  font-family: 'Newsreader', Georgia, serif; font-size: 1.02rem; color: #1A1A1A;
-  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, background .3s, color .3s, border-color .3s;
-}
-#skills .wb-hole { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #1A1A1A; flex: 0 0 10px; background: #EAE5F0; transition: background .3s, border-color .3s; }
-#skills .wb-tool:hover { transform: translate(-2px, -3px); box-shadow: 4px 5px 0 #57068C; border-color: #57068C; }
-#skills .wb-tool.is-on { background: #57068C; border-color: #57068C; color: #FFFFFF; }
-#skills .wb-tool.is-on .wb-hole { background: #FFFFFF; border-color: #FFFFFF; }
-#skills .wb-tool:focus-visible { outline: 2px solid #57068C; outline-offset: 4px; }
+#skills .fc-count { color: #6B6478; font-weight: 500; }
+#skills .fc-stack { position: relative; height: 270px; margin-bottom: 22px; }
 
-#skills .wb-doc {
-  position: relative; margin: 34px 0 0; max-width: 680px; padding: 26px 28px; background: #FFFFFF; border: 1px solid #DCD5E6;
-  opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+#skills .fc-card {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0; perspective: 1200px; cursor: default;
+  transform: translate(calc(var(--i, 0) * 6px), calc(var(--i, 0) * 6px));
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
 }
-#skills .wb-doc.is-in { opacity: 1; transform: none; }
-#skills .wb-doc-tab {
-  position: absolute; top: -24px; left: -1px; background: #57068C; color: #FFFFFF; padding: 5px 14px;
-  font-family: 'Archivo', system-ui, sans-serif; font-size: .6rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-}
-#skills .wb-doc-skill { font-family: 'Archivo', system-ui, sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #57068C; margin: 0 0 10px; }
-#skills .wb-doc-text { font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem; line-height: 1.6; color: #1A1A1A; margin: 0 0 14px; }
-#skills .wb-doc-link { font-family: 'Archivo', system-ui, sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #57068C; text-decoration: underline; text-underline-offset: 4px; }
-#skills .wb-doc-link[hidden] { display: none; }
+#skills .fc-card.is-top { cursor: pointer; transform: none; }
+#skills .fc-card.is-top:hover .fc-front { transform: translate(-3px, -4px); box-shadow: 5px 6px 0 #57068C; }
+#skills .fc-card.is-top:hover .fc-back { box-shadow: 5px 6px 0 #1A1A1A; }
+#skills .fc-card:focus-visible { outline: 2px solid #57068C; outline-offset: 4px; }
+#skills .fc-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.7,.2,1); }
+#skills .fc-card.is-flipped .fc-inner { transform: rotateY(180deg); }
 
-@media (max-width: 900px) { #skills .wb { grid-template-columns: 1fr; } }
+#skills .fc-face {
+  position: absolute; inset: 0; box-sizing: border-box; padding: 24px 26px; display: flex; flex-direction: column;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid #1A1A1A; background: #FFFFFF;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+}
+#skills .fc-back { transform: rotateY(180deg); background: #57068C; border-color: #57068C; color: #FFFFFF; }
+#skills .fc-kicker { font-family: 'Archivo', system-ui, sans-serif; font-size: .6rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6B6478; }
+#skills .fc-back .fc-kicker { color: #D9C9F0; }
+#skills .fc-name { margin: auto 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 2rem; line-height: 1.1; color: #1A1A1A; }
+#skills .fc-hint { font-family: 'Archivo', system-ui, sans-serif; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: #57068C; }
+#skills .fc-ev { font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; line-height: 1.55; margin: 12px 0 auto; color: #FFFFFF; }
+#skills .fc-link { align-self: flex-start; margin-top: 10px; font-family: 'Archivo', system-ui, sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #FFFFFF; text-decoration: underline; text-underline-offset: 4px; }
+
+#skills .fc-next {
+  align-self: flex-start; background: none; border: 0; padding: 0; cursor: pointer;
+  font-family: 'Archivo', system-ui, sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: #57068C; text-decoration: underline; text-underline-offset: 4px;
+}
+#skills .fc-next:hover { color: #1A1A1A; }
+#skills .fc-next:focus-visible { outline: 2px solid #57068C; outline-offset: 4px; }
+
+@media (max-width: 900px) { #skills .fc-deck { grid-template-columns: 1fr; gap: 40px; } }
 @media (max-width: 640px) {
-  #skills .wb { padding: 16px; gap: 16px; }
-  #skills .wb-doc { padding: 20px; }
-  #skills .wb-doc-text { font-size: 1.05rem; }
+  #skills .fc-stack { height: 240px; }
+  #skills .fc-name { font-size: 1.7rem; }
+  #skills .fc-ev { font-size: .98rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #skills .wb-tool, #skills .wb-doc, #skills .wb-hole { transition: none; }
-  #skills .wb-tool:hover { transform: none; }
+  #skills .fc-card, #skills .fc-inner, #skills .fc-face { transition: none; }
+  #skills .fc-card.is-top:hover .fc-front { transform: none; }
 }
