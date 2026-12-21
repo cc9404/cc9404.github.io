@@ -282,103 +282,67 @@
   });
 })();
 
-// Skills: radial map. Categories fan out from the centre, skills fan out from a category.
+// Skills: evidence timeline. Pick a skill to light up the entries where I used it.
 (function () {
-  var root = document.getElementById('rd');
-  if (!root) return;
-  var hub = root.querySelector('.rd-hub');
-  var cats = Array.prototype.slice.call(root.querySelectorAll('.rd-cat'));
-  var skills = Array.prototype.slice.call(root.querySelectorAll('.rd-skill'));
-  var svg = root.querySelector('.rd-lines');
-  var ev = document.querySelector('.rd-evidence');
-  var evSkill = ev.querySelector('.rd-ev-skill');
-  var evText = ev.querySelector('.rd-ev-text');
-  var evLink = ev.querySelector('.rd-ev-link');
-  var CAT_ANGLES = [-90, 30, 150];
+  var tl = document.getElementById('tl');
+  if (!tl) return;
+  var items = Array.prototype.slice.call(tl.querySelectorAll('.tl-item'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#skills .tl-chip'));
+  var clear = document.querySelector('#skills .tl-clear');
+  var status = document.querySelector('#skills .tl-status');
   var active = null;
-  var NS = 'http://www.w3.org/2000/svg';
 
-  function pt(deg, r) {
-    var a = deg * Math.PI / 180;
-    return { x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) };
-  }
-  function place(el, p) { el.style.left = p.x + '%'; el.style.top = p.y + '%'; }
-  function line(p, cls) {
-    var l = document.createElementNS(NS, 'line');
-    l.setAttribute('x1', 50); l.setAttribute('y1', 50);
-    l.setAttribute('x2', p.x); l.setAttribute('y2', p.y);
-    if (cls) l.setAttribute('class', cls);
-    svg.appendChild(l);
+  function has(item, key) { return item.getAttribute('data-skills').split(' ').indexOf(key) !== -1; }
+
+  function label(key) {
+    var c = document.querySelector('#skills .tl-chip[data-key="' + key + '"]');
+    return c ? c.firstChild.textContent.trim() : key;
   }
 
-  function layout() {
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    cats.forEach(function (c, i) {
-      var p = pt(CAT_ANGLES[i], 26);
-      place(c, p);
-      line(p, active === i ? 'is-hot' : '');
-      c.classList.toggle('is-on', active === i);
-      c.setAttribute('aria-expanded', active === i ? 'true' : 'false');
+  function apply() {
+    var hits = 0;
+    items.forEach(function (it) {
+      var match = active ? has(it, active) : false;
+      it.classList.toggle('is-hit', match);
+      it.classList.toggle('is-dim', !!active && !match);
+      it.querySelectorAll('.tl-tag').forEach(function (t, i) {
+        var key = it.getAttribute('data-skills').split(' ')[i];
+        t.classList.toggle('is-match', key === active);
+      });
+      if (match) hits++;
     });
-    skills.forEach(function (s) {
-      var ci = +s.getAttribute('data-cat'), k = +s.getAttribute('data-k'), n = +s.getAttribute('data-n');
-      if (active === ci) {
-        var off = (k - (n - 1) / 2) * 18;
-        var r = (k % 2 === 0) ? 42 : 50;
-        var p = pt(CAT_ANGLES[ci] + off, r);
-        place(s, p);
-        s.classList.add('is-out');
-        s.tabIndex = 0;
-        line(p, 'is-hot');
-      } else {
-        place(s, { x: 50, y: 50 });
-        s.classList.remove('is-out', 'is-on');
-        s.tabIndex = -1;
-      }
+    chips.forEach(function (c) {
+      var on = c.getAttribute('data-key') === active;
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    root.classList.toggle('has-active', active !== null);
+    clear.hidden = !active;
+    if (active) {
+      status.textContent = label(active) + ': used in ' + hits + ' ' + (hits === 1 ? 'place' : 'places') + '.';
+    } else {
+      status.textContent = 'Every skill is linked to the place I used it. Pick one to see where.';
+    }
   }
 
-  function showEvidence(node) {
-    skills.forEach(function (s) { s.classList.remove('is-on'); });
-    node.classList.add('is-on');
-    ev.classList.remove('is-in');
-    void ev.offsetWidth;
-    evSkill.textContent = node.getAttribute('data-title');
-    evText.textContent = node.getAttribute('data-text');
-    var href = node.getAttribute('data-href');
-    if (href) { evLink.setAttribute('href', href); evLink.hidden = false; } else { evLink.hidden = true; }
-    ev.classList.add('is-in');
-  }
-
-  function resetEvidence() {
-    skills.forEach(function (s) { s.classList.remove('is-on'); });
-    ev.classList.remove('is-in');
-    void ev.offsetWidth;
-    evSkill.textContent = 'Start here';
-    evText.textContent = 'Click a category in the diagram to see its skills. Then click a skill to see where I used it.';
-    evLink.hidden = true;
-    ev.classList.add('is-in');
-  }
-
-  cats.forEach(function (c, i) {
+  chips.forEach(function (c) {
     c.addEventListener('click', function () {
-      active = (active === i) ? null : i;
-      if (active === null) resetEvidence();
-      layout();
+      var key = c.getAttribute('data-key');
+      active = (active === key) ? null : key;
+      apply();
     });
   });
-  skills.forEach(function (s) {
-    s.addEventListener('click', function () { if (s.classList.contains('is-out')) showEvidence(s); });
-  });
-  hub.addEventListener('click', function () {
-    active = null;
-    resetEvidence();
-    layout();
+  clear.addEventListener('click', function () { active = null; apply(); });
+
+  // hovering an entry highlights its skills in the filter bar
+  items.forEach(function (it) {
+    it.addEventListener('mouseenter', function () {
+      var keys = it.getAttribute('data-skills').split(' ');
+      chips.forEach(function (c) { c.classList.toggle('is-related', keys.indexOf(c.getAttribute('data-key')) !== -1); });
+    });
+    it.addEventListener('mouseleave', function () {
+      chips.forEach(function (c) { c.classList.remove('is-related'); });
+    });
   });
 
-  var t = null;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 120); });
-  layout();
-  resetEvidence();
+  apply();
 })();
