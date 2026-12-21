@@ -1616,3 +1616,6 @@ html.is-loading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #projects .sticker .sticker-desc, #projects .sticker .sticker-desc::after { transition: none; }
 }
+
+/* Category titles always reserve two lines, so the lists line up across the three cards */
+#projects .sticker h3 { min-height: 2.4em; }
