@@ -334,7 +334,7 @@
 
 // Side rail: shows the reader's place on the page and jumps to any section.
 (function () {
-  if (!document.getElementById('skills')) return;
+  if (!document.getElementById('projects')) return;
   var WANT = [
     { id: 'top', label: 'Home' },
     { id: 'experience', label: 'Experience' },
