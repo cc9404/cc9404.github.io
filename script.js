@@ -331,3 +331,72 @@
     layout();
   });
 })();
+
+// Side rail: shows the reader's place on the page and jumps to any section.
+(function () {
+  if (!document.getElementById('skills')) return;
+  var WANT = [
+    { id: 'top', label: 'Home' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'education', label: 'Education' },
+    { id: 'toolkit', label: 'Toolkit' },
+    { id: 'certs', label: 'Certifications' },
+    { id: 'contact', label: 'Contact' }
+  ];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // keep only the sections that exist, in the order they appear on the page
+  var items = WANT.map(function (w) {
+    var el = w.id === 'top' ? document.body : document.getElementById(w.id);
+    return el ? { label: w.label, el: el, top: 0 } : null;
+  }).filter(Boolean);
+
+  var rail = document.createElement('nav');
+  rail.className = 'rail';
+  rail.setAttribute('aria-label', 'Page sections');
+  rail.innerHTML = '<div class="rail-track"><div class="rail-fill"></div></div><ol class="rail-list"></ol>';
+  document.body.appendChild(rail);
+  var list = rail.querySelector('.rail-list');
+  var fill = rail.querySelector('.rail-fill');
+
+  items.forEach(function (it, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<button class="rail-dot" type="button" aria-label="Go to ' + it.label + '"></button><span class="rail-label">' + it.label + '</span>';
+    li.querySelector('button').addEventListener('click', function () {
+      var header = document.querySelector('.topbar');
+      var headerH = header ? header.offsetHeight : 0;
+      var y = it.label === 'Home' ? 0 : it.el.getBoundingClientRect().top + window.pageYOffset - headerH - 12;
+      window.scrollTo({ top: Math.max(0, y), left: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    list.appendChild(li);
+    it.li = li;
+  });
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = max > 0 ? Math.min(1, window.pageYOffset / max) : 0;
+    fill.style.height = (progress * 100) + '%';
+
+    // the active item is the last section whose top has reached the middle of the screen
+    var line = window.pageYOffset + window.innerHeight * 0.4;
+    var active = 0;
+    items.forEach(function (it, i) {
+      var top = it.label === 'Home' ? 0 : it.el.getBoundingClientRect().top + window.pageYOffset;
+      if (top <= line) active = i;
+    });
+    items.forEach(function (it, i) {
+      it.li.classList.toggle('is-active', i === active);
+      it.li.querySelector('button').setAttribute('aria-current', i === active ? 'true' : 'false');
+    });
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  window.addEventListener('load', update);
+  update();
+})();

@@ -1629,7 +1629,7 @@ html.is-loading { overflow: hidden; }
   letter-spacing: .16em; text-transform: uppercase; color: #1A1A1A;
 }
 #skills .fc-count { color: #6B6478; font-weight: 500; }
-#skills .fc-stack { position: relative; height: 270px; margin-bottom: 22px; }
+#skills .fc-stack { position: relative; height: 270px; margin-bottom: 48px; }
 
 #skills .fc-card {
   position: absolute; left: 0; top: 0; right: 0; bottom: 0; perspective: 1200px; cursor: default;
@@ -1673,4 +1673,35 @@ html.is-loading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #skills .fc-card, #skills .fc-inner, #skills .fc-face { transition: none; }
   #skills .fc-card.is-top:hover .fc-front { transform: none; }
+}
+
+/* ---------- Side rail: where you are, and jump to any section ---------- */
+.rail {
+  position: fixed; left: 20px; top: 50%; transform: translateY(-50%); height: 56vh; z-index: 40;
+  width: 200px; pointer-events: none;
+}
+.rail-track { position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: #D9D0E8; }
+.rail-fill { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: #57068C; transition: height .25s linear; }
+.rail-list { list-style: none; margin: 0; padding: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.rail-list li { display: flex; align-items: center; gap: 12px; pointer-events: auto; }
+.rail-dot {
+  width: 11px; height: 11px; flex: 0 0 11px; padding: 0; border-radius: 50%; cursor: pointer;
+  background: #F5F3F9; border: 1px solid #57068C;
+  transition: background .3s, transform .3s, box-shadow .3s;
+}
+.rail-dot:hover { transform: scale(1.3); }
+.rail-dot:focus-visible { outline: 2px solid #57068C; outline-offset: 3px; }
+.rail-list li.is-active .rail-dot { background: #57068C; transform: scale(1.25); box-shadow: 0 0 0 4px rgba(87,6,140,.12); }
+.rail-label {
+  font-family: 'Archivo', system-ui, sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: #1A1A1A; white-space: nowrap; opacity: 0; transform: translateX(-4px); transition: opacity .3s, transform .3s; pointer-events: none;
+}
+.rail-list li:hover .rail-label { opacity: 1; transform: none; }
+/* the current section's name shows beside its dot on wide screens only, so it never covers content */
+@media (min-width: 1400px) {
+  .rail-list li.is-active .rail-label { opacity: 1; transform: none; }
+}
+@media (max-width: 1100px) { .rail { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rail-fill, .rail-dot, .rail-label { transition: none; }
 }
