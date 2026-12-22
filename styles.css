@@ -1705,3 +1705,41 @@ html.is-loading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .rail-fill, .rail-dot, .rail-label { transition: none; }
 }
+
+/* ---------- Hero photo: entrance sequence ---------- */
+@keyframes hp-arch-reveal {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes hp-img-settle {
+  from { transform: scale(1.62); }
+  to   { transform: scale(1.32); }
+}
+@keyframes hp-frame-in {
+  from { opacity: 0; transform: translate(-14px, -14px); }
+  to   { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes hp-pill-pop {
+  0%   { opacity: 0; transform: scale(.4); }
+  70%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes hp-type-reveal {
+  from { clip-path: inset(0 100% 0 0); opacity: .4; }
+  to   { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+.hero-photo .arch { animation: hp-arch-reveal 1.1s cubic-bezier(.65,0,.35,1) .35s both; }
+.hero-photo .arch img { animation: hp-img-settle 1.6s cubic-bezier(.2,.7,.2,1) .35s both; }
+.hero-photo .arch-wrap::before { animation: hp-frame-in .9s cubic-bezier(.2,.7,.2,1) 1s both; }
+.hero-photo .ow-pill { animation: hp-pill-pop .6s cubic-bezier(.2,.8,.3,1.2) 1.5s both; }
+.hero-photo .hp-avail { animation: hp-type-reveal 1s cubic-bezier(.4,0,.2,1) 1.9s both; }
+
+/* the photo gently zooms in when you point at it */
+.hero-photo .arch:hover img { transform: scale(1.38) !important; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo .arch, .hero-photo .arch img, .hero-photo .arch-wrap::before,
+  .hero-photo .ow-pill, .hero-photo .hp-avail { animation: none !important; }
+  .hero-photo .arch:hover img { transform: scale(1.32) !important; transition: none; }
+}
