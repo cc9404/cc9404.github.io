@@ -451,3 +451,20 @@
   window.addEventListener('resize', placeDots);
   update();
 })();
+
+// ETHAN CHOU: jump straight to the top, without a slow smooth scroll that lights up every section on the way.
+(function () {
+  var brand = document.querySelector('.brand[href="#top"]');
+  if (!brand) return;
+  brand.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.__navLock = true;
+    document.querySelectorAll('.nav-links a').forEach(function (a) { a.classList.remove('active'); });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    history.replaceState(null, '', location.pathname + location.search);
+    setTimeout(function () {
+      window.__navLock = false;
+      if (window.__navSync) window.__navSync();
+    }, 700);
+  });
+})();
