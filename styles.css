@@ -1743,3 +1743,11 @@ html.is-loading { overflow: hidden; }
   .hero-photo .ow-pill, .hero-photo .hp-avail { animation: none !important; }
   .hero-photo .arch:hover img { transform: scale(1.32) !important; transition: none; }
 }
+
+/* rail over a dark section: light labels and dots */
+.rail .rail-track { transition: background .3s; }
+.rail.on-dark .rail-track { background: rgba(255,255,255,.22); }
+.rail.on-dark .rail-fill { background: #C9B2EA; }
+.rail.on-dark .rail-dot { background: #1A1A1A; border-color: #C9B2EA; }
+.rail.on-dark .rail-list li.is-active .rail-dot { background: #C9B2EA; box-shadow: 0 0 0 4px rgba(201,178,234,.18); }
+.rail.on-dark .rail-label { color: #F4F1F8; }

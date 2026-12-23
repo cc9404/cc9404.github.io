@@ -391,6 +391,25 @@
     });
   }
 
+  // is the background behind a point dark? (samples the empty right margin at that height)
+  function isDarkAt(y) {
+    var x = window.innerWidth - 40;
+    // look through the stack and skip the page loader, which can briefly cover the page
+    var stack = document.elementsFromPoint(x, y);
+    var el = null;
+    for (var s = 0; s < stack.length; s++) {
+      if (!stack[s].closest('.site-loader')) { el = stack[s]; break; }
+    }
+    while (el && el !== document.documentElement) {
+      var m = getComputedStyle(el).backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (m && (m[4] === undefined || parseFloat(m[4]) > 0.5)) {
+        return (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) < 110;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+
   function update() {
     ticking = false;
     var docH = document.documentElement.scrollHeight || 1;
@@ -412,8 +431,17 @@
       it.li.classList.toggle('is-active', i === active);
       it.li.querySelector('button').setAttribute('aria-current', i === active ? 'true' : 'false');
     });
+    // switch the rail to light colours while it sits over a dark part of the page
+    var act = items[active].li.getBoundingClientRect();
+    rail.classList.toggle('on-dark', isDarkAt(act.top + act.height / 2));
   }
-  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  var settle = null;
+  function request() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    // check once more when scrolling stops, so the final state is always right
+    clearTimeout(settle);
+    settle = setTimeout(update, 160);
+  }
 
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
