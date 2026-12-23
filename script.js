@@ -212,7 +212,8 @@
     // (A link can own two areas, so toggling per entry would let one undo the other.)
     pairs.forEach(function (p) { p.link.classList.remove('active'); });
     if (current) current.link.classList.add('active');
-    if (brand) brand.classList.toggle('is-current', current === null);
+    // only on the home page: the brand underline should not show on pages without sections (e.g. the résumé)
+    if (brand && pairs.length) brand.classList.toggle('is-current', current === null);
   }
 
   function request() {

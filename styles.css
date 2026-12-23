@@ -1751,3 +1751,7 @@ html.is-loading { overflow: hidden; }
 .rail.on-dark .rail-dot { background: #1A1A1A; border-color: #C9B2EA; }
 .rail.on-dark .rail-list li.is-active .rail-dot { background: #C9B2EA; box-shadow: 0 0 0 4px rgba(201,178,234,.18); }
 .rail.on-dark .rail-label { color: #F4F1F8; }
+
+/* the nav underline sits below descenders (p, j, y, g) instead of cutting through them */
+.nav-links a { padding-bottom: 9px; }
+.nav-links a::after { bottom: 0; }
