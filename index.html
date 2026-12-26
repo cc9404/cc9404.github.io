@@ -322,6 +322,15 @@
             </ul>
             <a class="sticker-note" href="#cat-creative">View campaigns</a>
           </div>
+          <div class="sticker" tabindex="0">
+            <span class="sticker-count">1 project</span>
+            <h3>AI <span class="amp" style="font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:400;">&amp;</span> automation</h3>
+            <p class="sticker-desc">Agentic marketing: weekly competitor monitoring and GEO optimization.</p>
+            <ul class="sticker-list">
+              <li><a href="#proj-geo">GEO competitor monitor</a></li>
+            </ul>
+            <a class="sticker-note" href="#cat-agentic">View project</a>
+          </div>
         </div>
       </div>
     </section>
@@ -605,6 +614,33 @@
             </div>
           </article>
 
+        </div>
+
+        <div id="cat-agentic" class="cat-block">
+          <article id="proj-geo" class="feature feature-right reveal">
+            <div class="feature-media" aria-hidden="false">
+              <div class="deck" data-deck>
+                <div class="deck-badge">Automation</div>
+                <div class="deck-main">
+                  <img class="slide is-active" src="assets/geo-workflow.png?v=1" alt="n8n workflow for the GEO competitor monitor" />
+                  <img class="slide" src="assets/geo-competitors.png?v=1" alt="Competitors sheet with GEO scores" />
+                  <img class="slide" src="assets/geo-actions.png?v=1" alt="Action items sheet" />
+                  <img class="slide" src="assets/geo-alert.png?v=1" alt="Low-score GEO alert email" />
+                  <div class="deck-dots"><span class="dot is-on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                </div>
+                <div class="deck-thumb"><img src="assets/geo-workflow.png?v=1" alt="" /></div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <p class="feature-kicker">Personal project · n8n + Claude</p>
+              <h3>GEO Competitor Monitor</h3>
+              <p class="feature-goal"><strong>Goal:</strong> watch competitors' pricing pages every week, score how well AI search engines can cite them, and act on the gaps automatically.</p>
+              <ul class="feature-points"><li>An 11-node n8n workflow: fetch the pages, clean the HTML, analyze with Claude, write to Google Sheets, and send alerts.</li><li>Claude returns a structured GEO score (1 to 10) and up to three action items for each competitor.</li></ul>
+              <button class="feature-toggle" type="button" aria-expanded="false">The full story <span class="plus">+</span></button>
+              <div class="feature-story" hidden><ul class="story-list"><li>Pages are reduced to plain text before analysis, which keeps LLM token costs down.</li><li>Two sheets: a competitor benchmark snapshot, and one row per action item so the team can track fixes.</li><li>Pages scoring under 7 trigger a schema.org FAQPage draft, ready to paste, and an email alert.</li></ul></div>
+              <div class="p-tags"><span class="tag">n8n</span><span class="tag">Claude API</span><span class="tag">GEO</span><span class="tag">Automation</span><span class="tag">Google Sheets</span></div>
+            </div>
+          </article>
         </div>
 
     </div>
