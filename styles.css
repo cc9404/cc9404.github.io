@@ -1756,7 +1756,6 @@ html.is-loading { overflow: hidden; }
 .nav-links a { padding-bottom: 9px; }
 .nav-links a::after { bottom: 0; }
 
-/* four category cards: four across on wide screens, two on medium, one on phones */
+/* category cards: two columns (2 x 2 for four cards), one column on phones */
 #projects .stickers { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 1100px) { #projects .stickers { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 640px) { #projects .stickers { grid-template-columns: 1fr; } }
