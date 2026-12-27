@@ -1617,8 +1617,6 @@ html.is-loading { overflow: hidden; }
   #projects .sticker .sticker-desc, #projects .sticker .sticker-desc::after { transition: none; }
 }
 
-/* Category titles always reserve two lines, so the lists line up across the three cards */
-#projects .sticker h3 { min-height: 2.4em; }
 
 /* ---------- Skills: flip cards ---------- */
 #skills .fc-deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
